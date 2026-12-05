@@ -55,7 +55,7 @@ export default function MainHero({ startAnimations = true }: MainHeroProps) {
                 className="max-w-2xl border-l border-[#D6B97A]/50 pl-4 md:pl-8 py-2"
             >
                 <p className="text-base sm:text-lg md:text-xl font-light leading-relaxed">
-                    I live in Pune. I started programming during lockdown and built projects to teach myself.
+                    I’m a science student in Pune. I build multiplayer games, tools for my own coursework, and mechanical assemblies in Fusion. I also write poetry.
                 </p>
             </motion.div>
 
@@ -102,7 +102,7 @@ export default function MainHero({ startAnimations = true }: MainHeroProps) {
 
         <div>
           <p className="max-w-sm text-[15px] leading-6 text-[#F3EFE6]/70">
-            I started programming during lockdown and built projects to teach myself.
+            I’m a science student in Pune. I build multiplayer games, study tools, and mechanical assemblies, and I write poetry.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <button
@@ -119,7 +119,7 @@ export default function MainHero({ startAnimations = true }: MainHeroProps) {
             </button>
           </div>
           <div className="mobile-home-meta mt-6 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#F3EFE6]/35">
-            <span>Software and hardware projects</span>
+            <span>Software, mechanical design, and writing</span>
           </div>
         </div>
       </div>

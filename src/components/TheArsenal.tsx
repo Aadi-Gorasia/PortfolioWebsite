@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 
 const STACK = [
-  { category: "Core", items: ["Python", "Rust", "JavaScript", "HTML"] },
-  { category: "Frameworks", items: ["Next.js", "React Native", "Django", "Vite"] },
-  { category: "Infrastructure", items: ["Vercel", "GitHub", "Gemini Code CLI", "MongoDB Atlas"] },
-  { category: "Design", items: ["Figma", "Blender", "DaVinci Resolve", "SolidWorks"] },
+  { category: "SOX", items: ["React", "Node.js", "Socket.IO", "MongoDB"] },
+  { category: "Study automation", items: ["Python", "Ollama", "macOS"] },
+  { category: "Pathfinding", items: ["Python", "Pygame", "A* search"] },
+  { category: "Mechanical design", items: ["Autodesk Fusion", "Assembly joints", "Motion Links"] },
 ];
 
 export default function TheArsenal() {
@@ -12,8 +12,8 @@ export default function TheArsenal() {
     <section className="portfolio-section border-t border-white/10 bg-[#0E0E0E] px-5 py-14 sm:px-8 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-8 border-b border-white/10 pb-4 md:mb-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6B97A]">Tools I use</p>
-          <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[#F3EFE6]">The toolkit</h3>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6B97A]">Project tools</p>
+          <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[#F3EFE6]">What I built with</h3>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:hidden">
           {STACK.map((group) => (
