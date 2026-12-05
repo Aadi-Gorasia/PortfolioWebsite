@@ -9,7 +9,6 @@ export default function ProjectDetail() {
   if (!project) return <Navigate to="/projects" replace />;
 
   const details = [
-    { label: "Client", value: project.client },
     { label: "Year", value: project.year },
     { label: "Role", value: project.role },
     { label: "Core technology", value: project.tech?.[0] },
@@ -49,6 +48,16 @@ export default function ProjectDetail() {
           </motion.h1>
         </div>
       </header>
+
+      {project.links && (
+        <nav aria-label="Project links" className="mx-auto flex max-w-[1600px] flex-wrap gap-x-6 gap-y-3 px-5 py-6 sm:px-6 md:px-12">
+          {project.links.map(({ label, href }) => (
+            <a key={href} href={href} className="inline-flex min-h-11 items-center gap-2 border-b border-[#D6B97A]/50 text-sm text-[#D6B97A] hover:text-white">
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+      )}
 
       {details.length > 0 && (
         <section aria-label="Project details" className="border-b border-[#F3EFE6]/10 bg-[#0A0A0A]">

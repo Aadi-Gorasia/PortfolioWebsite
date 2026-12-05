@@ -76,10 +76,11 @@ export default function Projects() {
                 <div className="flex items-start justify-between gap-4 py-4">
                   <div>
                     <h2 className="font-display text-2xl font-semibold leading-tight tracking-[-0.05em] text-white md:text-3xl">{project.title}</h2>
+                    <p className="mt-3 text-sm leading-6 text-[#BEB6A8]">{project.description}</p>
                     <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/45">
-                      {project.client && <span>{project.client}</span>}
+                      <span>{project.category}</span>
                       {project.year && <span>{project.year}</span>}
-                      {project.category && <span>{project.category}</span>}
+                      <span>{project.status}</span>
                     </div>
                   </div>
                   <span className="sr-only">View project</span>
