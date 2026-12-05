@@ -71,6 +71,15 @@ export default function Now() {
             Visit Pale Recrite <span aria-hidden="true">↗</span>
           </a>
         </section>
+        <section aria-labelledby="my-people" className="mt-10 border-t border-white/15 pt-7">
+          <h2 id="my-people" className="mb-4 text-3xl font-semibold tracking-tight">My People</h2>
+          <figure className="border-l-2 border-[#dfbd79] bg-[#181714] p-5 sm:p-7">
+            <blockquote className="max-w-3xl font-serif text-xl leading-relaxed text-[#f3efe6] sm:text-2xl">
+              <p>“Aadi is incredibly calm and patient. He’s a phenomenal listener and gives amazing advice. He’s one of the smartest people I’ve ever met, and he can make even the most boring thing interesting. He’s fun, kind, and respectful, and his sarcastic comments make every conversation funny. He’s the kind of person you can talk to about anything, from the silliest things to really deep topics.”</p>
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-[#dfbd79]">— A friend</figcaption>
+          </figure>
+        </section>
       </div>
     </main>
   );
