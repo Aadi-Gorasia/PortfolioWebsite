@@ -1,5 +1,4 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import { PROJECTS } from "../lib/project-data";
 
 export default function ProjectDetail() {
@@ -8,106 +7,76 @@ export default function ProjectDetail() {
 
   if (!project) return <Navigate to="/projects" replace />;
 
-  const details = [
-    { label: "Year", value: project.year },
-    { label: "Role", value: project.role },
-    { label: "Core technology", value: project.tech?.[0] },
-  ].filter((detail): detail is { label: string; value: string } => Boolean(detail.value));
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#F3EFE6] selection:bg-[#D6B97A] selection:text-black">
-      <Link to="/projects" className="fixed left-4 top-[max(0.75rem,env(safe-area-inset-top))] z-40 flex min-h-12 items-center gap-2 border-b border-white/20 bg-[#050505] font-mono text-[9px] uppercase tracking-[0.12em] text-white md:left-8 md:top-8">
-        ← All projects
-      </Link>
+    <main className="min-h-screen bg-[#10100f] text-[#f3efe6]">
+      <nav aria-label="Project navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-10">
+        <Link to="/projects" className="inline-flex min-h-11 items-center text-sm text-[#dfbd79] hover:text-white">← All projects</Link>
+        <Link to="/" className="inline-flex min-h-11 items-center text-sm text-[#c9c1b2] hover:text-white">Aadi Gorasia</Link>
+      </nav>
 
-      <header className="relative flex min-h-[65svh] items-end overflow-hidden border-b border-[#F3EFE6]/10 px-5 pb-12 pt-28 sm:px-6 md:min-h-[75vh] md:px-12 md:pb-20">
-        {project.coverImage ? (
-          <img
-            src={project.coverImage}
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover opacity-35"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-[#111]" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
-        <div className="relative z-10 mx-auto w-full max-w-[1600px]">
-          <div className="mb-5 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-widest text-[#D6B97A]">
-            {project.status && <span>{project.status}</span>}
-            {project.category && <span>{project.category}</span>}
-          </div>
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-5xl break-words text-[clamp(2.7rem,11vw,5rem)] font-bold uppercase leading-[0.9] tracking-tighter md:text-8xl lg:text-9xl"
-          >
-            {project.title}
-          </motion.h1>
-        </div>
-      </header>
+      <article className="mx-auto max-w-7xl px-5 pb-12 sm:px-10 md:pb-20">
+        <header className="grid items-stretch gap-6 border-y border-white/15 py-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-12">
+          <div>
+            <p className="mb-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-wider text-[#dfbd79]">
+              <span>{project.category}</span><span className="text-[#bdb3a2]">{project.status}</span>
+            </p>
+            <h1 className="max-w-[16ch] text-[clamp(2.6rem,7vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.065em]">{project.title}</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#d5cdbf] sm:text-xl">{project.description}</p>
 
-      {project.links && (
-        <nav aria-label="Project links" className="mx-auto flex max-w-[1600px] flex-wrap gap-x-6 gap-y-3 px-5 py-6 sm:px-6 md:px-12">
-          {project.links.map(({ label, href }) => (
-            <a key={href} href={href} className="inline-flex min-h-11 items-center gap-2 border-b border-[#D6B97A]/50 text-sm text-[#D6B97A] hover:text-white">
-              {label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </nav>
-      )}
-
-      {details.length > 0 && (
-        <section aria-label="Project details" className="border-b border-[#F3EFE6]/10 bg-[#0A0A0A]">
-          <dl className="mx-auto grid max-w-[1600px] grid-cols-2 divide-x divide-y divide-[#F3EFE6]/10 md:grid-cols-4 md:divide-y-0">
-            {details.map((detail) => (
-              <div key={detail.label} className="p-4 sm:p-6 md:p-8">
-                <dt className="mb-2 font-mono text-[10px] uppercase tracking-widest text-[#F3EFE6]/40">{detail.label}</dt>
-                <dd className="break-words text-sm font-medium text-[#F3EFE6] sm:text-base md:text-xl">{detail.value}</dd>
+            {project.links && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.links.map(({ label, href }, index) => (
+                  <a key={href} href={href} className={`inline-flex min-h-11 items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors ${index === 0 ? "border-[#dfbd79] bg-[#dfbd79] text-[#16120c] hover:bg-[#f4dbab]" : "border-white/20 hover:border-[#dfbd79] hover:text-[#dfbd79]"}`}>
+                    {label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
               </div>
-            ))}
-          </dl>
-        </section>
-      )}
+            )}
+          </div>
 
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 px-5 py-16 sm:px-6 md:grid-cols-2 md:gap-16 md:px-12 md:py-24">
-        {project.description && (
-          <section>
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#D6B97A]">Overview</h2>
-            <p className="text-lg font-light leading-relaxed text-[#F3EFE6] md:text-2xl">{project.description}</p>
-          </section>
-        )}
-        {project.challenge && (
-          <section>
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#D6B97A]">Challenge</h2>
-            <p className="leading-relaxed text-[#BEB6A8]">{project.challenge}</p>
-          </section>
-        )}
-        {project.solution && (
-          <section>
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#D6B97A]">Approach</h2>
-            <p className="leading-relaxed text-[#BEB6A8]">{project.solution}</p>
-          </section>
-        )}
-        {project.tech && project.tech.length > 0 && (
-          <section>
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#D6B97A]">Technology</h2>
-            <ul className="flex flex-wrap gap-2">
-              {project.tech.map((item) => (
-                <li key={item} className="border-b border-[#F3EFE6]/10 py-2 font-mono text-xs uppercase tracking-widest text-[#F3EFE6]/70">{item}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+          {project.slug === "sox" ? (
+            <figure className="grid content-center gap-4 border border-[#453925] bg-[#201a13] p-5 sm:p-8">
+              <figcaption className="font-mono text-xs uppercase tracking-wider text-[#dfbd79]">Search nodes in one opening</figcaption>
+              <div className="grid gap-2"><p className="flex flex-wrap justify-between gap-2 text-sm"><span>Without symmetry reduction</span><strong>1,492</strong></p><div aria-hidden="true" className="h-3 w-full bg-[#7d7060]" /></div>
+              <div className="grid gap-2"><p className="flex flex-wrap justify-between gap-2 text-sm"><span>With symmetry reduction</span><strong>376</strong></p><div aria-hidden="true" className="h-3 w-[25.2%] bg-[#dfbd79]" /></div>
+              <p className="text-sm leading-6 text-[#c9c1b2]">Identical depth and score on a symmetric position.</p>
+            </figure>
+          ) : project.coverImage ? (
+            <figure className="overflow-hidden border border-white/15 bg-[#201a13]">
+              <img src={project.coverImage} alt={`${project.title} project image`} className="aspect-video h-full max-h-72 w-full object-cover" />
+            </figure>
+          ) : (
+            <aside className="grid content-center gap-4 border border-[#453925] bg-[#201a13] p-5 sm:p-8" aria-label="Project summary">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#dfbd79]">The design question</p>
+              <p className="max-w-[35ch] text-lg leading-relaxed text-[#e7decd] sm:text-xl">{project.challenge}</p>
+            </aside>
+          )}
+        </header>
 
-      <footer className="border-t border-[#F3EFE6]/10 bg-[#0A0A0A] px-5 py-12 text-center md:py-20">
-        <Link to="/projects" className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#F3EFE6]/65 transition-colors hover:text-[#D6B97A]">
-          Browse all projects <span aria-hidden="true">↗</span>
-        </Link>
-      </footer>
+        <div className="grid gap-px border-b border-white/15 bg-white/15 md:grid-cols-[1.35fr_1fr]">
+          <section className="bg-[#10100f] py-7 md:pr-8">
+            <h2 className="mb-3 text-2xl font-semibold tracking-tight">How it works</h2>
+            <p className="max-w-2xl text-base leading-7 text-[#d5cdbf]">{project.solution}</p>
+          </section>
+          <section className="bg-[#10100f] py-7 md:pl-8">
+            <h2 className="mb-3 text-2xl font-semibold tracking-tight">{project.takeaway ? "What I learned" : "The problem I worked on"}</h2>
+            <p className="text-base leading-7 text-[#d5cdbf]">{project.takeaway ?? project.challenge}</p>
+          </section>
+        </div>
+
+        {project.tech && (
+          <ul aria-label="Tools and technologies" className="flex flex-wrap gap-2 py-5">
+            {project.tech.map((item) => <li key={item} className="border border-white/15 px-3 py-2 font-mono text-xs text-[#d5cdbf]">{item}</li>)}
+          </ul>
+        )}
+        <footer className="mt-6 border-t border-white/15 pt-5">
+          <Link to={`/projects/${next.slug}`} className="flex min-h-12 items-center justify-between gap-4 text-[#dfbd79] hover:text-white">
+            <span>Next project <strong className="ml-2 text-[#f3efe6]">{next.title}</strong></span><span aria-hidden="true">↗</span>
+          </Link>
+        </footer>
+      </article>
     </main>
   );
 }
