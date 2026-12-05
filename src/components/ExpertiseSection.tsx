@@ -4,33 +4,33 @@ import { AnimatePresence, motion } from "framer-motion";
 const EXPERTISE = [
   {
     id: 0,
-    title: "Catabolic Process",
-    category: "Dynamic Control",
-    mobileSrc: "/teslaturbine.png",
+    title: "Experimental physics",
+    category: "Shield bounce and elasticity",
+    mobileSrc: "",
   },
   {
     id: 1,
-    title: "Aerospace Systems",
-    category: "Hardware Integration",
-    mobileSrc: "/plen.png",
+    title: "Mechanical CAD",
+    category: "Quadcopter mechanisms",
+    mobileSrc: "",
   },
   {
     id: 2,
-    title: "Machine Learning",
-    category: "Neural Architectures",
+    title: "Electronics",
+    category: "Arduino Nano",
     mobileSrc: "/gesturecontrolcar.png",
   },
   {
     id: 3,
-    title: "Navigational Algorithms",
-    category: "Path Planning",
+    title: "Search algorithms",
+    category: "A* maze visualizer",
     mobileSrc: "/a*pathfindingalgorithm.png",
   },
   {
     id: 4,
-    title: "Systems Knowledge",
-    category: "Full Stack Development",
-    mobileSrc: "/ProjectsSection.png",
+    title: "Multiplayer software",
+    category: "SOX",
+    mobileSrc: "",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function ExpertiseSection() {
           const item = EXPERTISE[selected];
           return (
             <div className="relative aspect-[0.92] overflow-hidden border-y border-white/10 bg-[#181817]">
-              <img src={item.mobileSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale opacity-60" />
+              {item.mobileSrc && <img src={item.mobileSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale opacity-60" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-black/10 to-black/10" />
               <div className="absolute inset-x-5 bottom-5">
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#D6B97A]">{item.category}</p>
@@ -91,7 +91,7 @@ export default function ExpertiseSection() {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="absolute inset-0"
             >
-              <img src={EXPERTISE[hoveredDesktopIndex].mobileSrc} alt="" className="h-full w-full object-cover grayscale" />
+              {EXPERTISE[hoveredDesktopIndex].mobileSrc && <img src={EXPERTISE[hoveredDesktopIndex].mobileSrc} alt="" className="h-full w-full object-cover grayscale" /> }
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/80 to-[#0B0B0C]" />
             </motion.div>
           )}

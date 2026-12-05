@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { PROJECTS } from "../lib/project-data";
 
 const FEATURED_PROJECTS = PROJECTS.filter((project) =>
-  ["gesture-control-car", "tesla-turbine", "a-star-path-finding", "hyper-index-engine"].includes(project.slug)
+  ["sox", "jee-prep-agent", "aerodeck", "a-star-path-finding"].includes(project.slug)
 );
 
 export default function SelectedWorks() {
@@ -33,9 +33,9 @@ export default function SelectedWorks() {
               {project.coverImage && <img src={project.coverImage} alt={project.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/5" />
               <div className="absolute inset-x-5 bottom-5">
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#D6B97A]">{project.client} <span className="text-white/35">· {project.year}</span></p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#D6B97A]">{project.category}</p>
                 <h3 className="mt-2 font-display text-3xl font-semibold leading-[0.95] tracking-[-0.055em] text-white">{project.title}</h3>
-                <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">{project.role}</p>
+                <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">{project.status}</p>
               </div>
             </Link>
           ))}
@@ -44,7 +44,6 @@ export default function SelectedWorks() {
             <span className="font-display text-3xl font-semibold leading-[0.95] tracking-[-0.06em]">Browse the<br />full archive</span>
           </Link>
         </div>
-        <p className="mt-2 px-5 text-xs text-white/45">More projects are available in the archive.</p>
       </div>
 
       <div className="hidden max-w-[1600px] mx-auto px-6 md:px-12 relative z-10 md:block">
@@ -127,8 +126,8 @@ function ProjectItem({ project, index }: { project: (typeof PROJECTS)[number]; i
           />
         )}
         <div className="text-right font-mono text-[10px] uppercase tracking-widest text-[#F3EFE6]/50">
-          <span className="block">{project.client}</span>
-          <span className="block font-bold text-[#F3EFE6]">{project.year}</span>
+          <span className="block">{project.category}</span>
+          <span className="block font-bold text-[#F3EFE6]">{project.status}</span>
         </div>
         <span aria-hidden="true" className="text-2xl text-[#F3EFE6]/60 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#D6B97A]">↗</span>
       </div>

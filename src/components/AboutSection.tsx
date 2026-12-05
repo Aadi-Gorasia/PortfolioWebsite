@@ -4,18 +4,18 @@ import { useRef } from "react";
 
 const PHILOSOPHY = [
   {
-    title: "Design",
-    desc: "I map the logic in Figma to enforce structural integrity. I define the pixels early so the hardware doesn't have to guess during implementation.",
+    title: "SOX",
+    desc: "A game I played at school became a live multiplayer project with timed matches, an engine, and move review.",
     tag: "01"
   },
   {
-    title: "Build",
-    desc: "The transition from abstract logic to a lit screen. This is where the system either functions as intended or the battery smokes.",
+    title: "AERODECK",
+    desc: "I used Fusion to work through how retracting landing gear and a movable battery fit inside a quadcopter frame.",
     tag: "02"
   },
   {
-    title: "Research",
-    desc: "Identifying the 'scut work' early. Sifting through documentation to find the one character or the one frayed wire that threatens the build.",
+    title: "JEEPrepAgent",
+    desc: "I wanted one practice PDF each morning, so I built a workflow around my coursework and an on-device model.",
     tag: "03"
   },
 ];
@@ -47,11 +47,7 @@ export default function AboutSection() {
                 transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
             >
                 <p className="text-lg sm:text-xl md:text-2xl font-light text-[#1A1A1A] leading-relaxed max-w-2xl">
-                    Building systems is a habit born from an inability to accept 
-<span className="font-medium italic"> surface-level answers</span>.
-                     My process started with the scent of burnt rosin in a cramped living room, and a refusal to let a circuit board stay dead.
-                    <br /><br />
-                    I use mathematics as the blueprint and duct tape as the reality. I’m not looking for perfection; I’m looking for the moment the system actually pulses.
+                    I started programming during lockdown and used projects to teach myself. A game I played with friends gave me a reason to learn about real-time systems and search. Designing a quadcopter in Fusion gave me a different problem: how to make several moving parts fit and work together.
                 </p>
             </motion.div>
 
@@ -106,8 +102,8 @@ export default function AboutSection() {
         </div>
 
         <h2 className="font-display text-[clamp(2.6rem,12vw,4rem)] font-semibold leading-[0.93] tracking-[-0.07em] text-[#1A1A1A]">
-          Working toward
-          <span className="mt-1 block font-serif text-[1.12em] font-medium italic tracking-[-0.04em] text-[#A7823D]">the blue LED.</span>
+          I learned to code
+          <span className="mt-1 block font-serif text-[1.12em] font-medium italic tracking-[-0.04em] text-[#A7823D]">by building.</span>
         </h2>
 
         <div className="relative aspect-[1.15] overflow-hidden bg-[#D8D0C2]">
@@ -121,7 +117,7 @@ export default function AboutSection() {
         </div>
 
         <p className="text-[15px] leading-7 text-[#1A1A1A]/75">
-          I build from first principles: mathematics as the blueprint, real hardware as the test. I’m drawn to the moment an idea starts working in the physical world.
+          I started programming during lockdown and used projects to teach myself. A game from school led me into real-time systems and search algorithms. In Fusion, I learned to design around how moving parts fit together.
         </p>
 
         <div className="border-t border-[#1A1A1A]/15">
@@ -147,8 +143,8 @@ function RevealTitle() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="text-5xl md:text-7xl font-semibold text-[#1A1A1A] tracking-tight leading-[1.1]"
             >
-                Working towards <br />
-                the <span className="text-[#888] italic serif">blue LED.</span>
+                I learned to code <br />
+                <span className="text-[#888] italic serif">by building.</span>
             </motion.h2>
         </div>
     )
