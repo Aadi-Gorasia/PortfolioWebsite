@@ -1,92 +1,49 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { PROJECTS } from "../lib/project-data";
 
+const filters = [
+  { label: "All projects", categories: [] },
+  { label: "Software", categories: ["Multiplayer software", "Web tools", "Desktop tools", "Algorithms"] },
+  { label: "AI and research", categories: ["Study automation", "Research prototypes"] },
+  { label: "Hardware and physics", categories: ["Mechanical CAD", "Experimental physics", "Electronics"] },
+];
+
 export default function Projects() {
-  const [filter, setFilter] = useState("ALL");
-  const categories = ["ALL", ...new Set(PROJECTS.map((project) => project.category).filter((category): category is string => Boolean(category)))];
-  const filteredProjects = filter === "ALL"
-    ? PROJECTS
-    : PROJECTS.filter((project) => project.category === filter);
+  const [filter, setFilter] = useState(filters[0]);
+  const projects = filter.categories.length
+    ? PROJECTS.filter((project) => filter.categories.includes(project.category))
+    : PROJECTS;
 
   return (
-    <main className="min-h-screen bg-[#050505] px-5 pb-20 pt-28 text-[#F3EFE6] selection:bg-[#D6B97A] selection:text-[#000] sm:px-6 md:px-12 md:pt-32">
-      <div className="mx-auto max-w-[1600px]">
-        <Link to="/" className="fixed left-4 top-[max(0.75rem,env(safe-area-inset-top))] z-40 flex min-h-12 items-center gap-2 border-b border-white/20 bg-[#050505] font-mono text-[9px] uppercase tracking-[0.12em] text-white md:hidden">
-          ← Home <span className="text-white/35">/</span> Projects
-        </Link>
-        <Link to="/" className="fixed left-5 top-6 z-40 hidden items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#D6B97A] md:flex">
-          ← Home
-        </Link>
-
-        <header className="mb-12 flex flex-col gap-8 border-b border-[#F3EFE6]/10 pb-8 md:mb-16 md:flex-row md:items-end md:justify-between md:pb-12">
-          <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#D6B97A]">Projects</p>
-            <h1 className="text-[clamp(3.2rem,12vw,6rem)] font-semibold leading-[0.9] tracking-tighter md:text-8xl">
-              Selected work
-            </h1>
-          </div>
-          <div className="flex flex-col gap-3">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#F3EFE6]/40">
-            Filter projects
-            </div>
-            <div className="flex max-w-full gap-5 overflow-x-auto pb-2 md:flex-wrap md:justify-end">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={filter === category}
-                  onClick={() => setFilter(category)}
-                  className={`min-h-11 shrink-0 border-b px-1 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors ${
-                    filter === category
-                      ? "border-[#D6B97A] text-[#D6B97A]"
-                      : "border-transparent text-[#F3EFE6]/55 hover:border-[#F3EFE6]/40 hover:text-[#F3EFE6]"
-                  }`}
-                >
-                  {category === "ALL" ? "All projects" : category}
-                </button>
-              ))}
-            </div>
-          </div>
+    <main className="min-h-screen bg-[#10100f] px-5 pb-16 text-[#f3efe6] sm:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Link to="/" className="inline-flex min-h-12 items-center text-sm text-[#dfbd79] hover:text-white">← Home</Link>
+        <header className="border-b border-white/15 pb-6 pt-7 md:pt-10">
+          <h1 className="text-[clamp(3.2rem,10vw,6rem)] font-semibold leading-none tracking-[-0.07em]">Projects</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#d5cdbf]">A game from school, tools I wanted on my own Mac, a quadcopter assembly, and experiments from the classroom.</p>
         </header>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8">
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              key={project.slug}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: "easeOut" }}
-              className="group overflow-hidden border-t border-white/15 pt-4"
-            >
-              <Link to={`/projects/${project.slug}`} className="block">
-                {project.coverImage && (
-                  <div className="relative aspect-[1.28] overflow-hidden md:aspect-video">
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-                    />
-                  </div>
-                )}
-                <div className="flex items-start justify-between gap-4 py-4">
-                  <div>
-                    <h2 className="font-display text-2xl font-semibold leading-tight tracking-[-0.05em] text-white md:text-3xl">{project.title}</h2>
-                    <p className="mt-3 text-sm leading-6 text-[#BEB6A8]">{project.description}</p>
-                    <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/45">
-                      <span>{project.category}</span>
-                      {project.year && <span>{project.year}</span>}
-                      <span>{project.status}</span>
-                    </div>
-                  </div>
-                  <span className="sr-only">View project</span>
-                </div>
-              </Link>
-            </motion.article>
+        <div aria-label="Filter projects" role="group" className="my-5 flex flex-wrap gap-2">
+          {filters.map((option) => (
+            <button key={option.label} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`min-h-11 border px-3 text-sm transition-colors ${filter === option ? "border-[#dfbd79] bg-[#dfbd79] font-medium text-[#16120c]" : "border-white/20 text-[#d5cdbf] hover:border-[#dfbd79]"}`}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite" className="mb-4 font-mono text-xs text-[#bdb3a2]">{projects.length} {projects.length === 1 ? "project" : "projects"}</p>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
+            <article key={project.slug} className="flex flex-col border border-white/15 bg-[#181714] p-5 transition-colors hover:border-[#dfbd79] sm:p-6">
+              <p className="mb-3 font-mono text-xs uppercase tracking-wide text-[#dfbd79]">{project.category}</p>
+              <h2 className="text-2xl font-semibold leading-tight tracking-tight">
+                <Link to={`/projects/${project.slug}`} className="hover:text-[#dfbd79]">{project.title}</Link>
+              </h2>
+              <p className="mb-5 mt-3 flex-1 text-sm leading-6 text-[#d5cdbf]">{project.description}</p>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-white/10 pt-1">
+                <span className="text-xs text-[#bdb3a2]">{project.status}</span>
+                <Link to={`/projects/${project.slug}`} aria-label={`View project: ${project.title}`} className="inline-flex min-h-11 items-center gap-2 text-sm text-[#dfbd79] hover:text-white">View project <span aria-hidden="true">↗</span></Link>
+              </div>
+            </article>
           ))}
         </div>
       </div>

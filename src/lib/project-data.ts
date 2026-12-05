@@ -1,8 +1,6 @@
 export interface Project {
   slug: string;
   title: string;
-  year?: string;
-  role?: string;
   category: string;
   status: string;
   coverImage?: string;
@@ -10,6 +8,7 @@ export interface Project {
   description: string;
   challenge: string;
   solution: string;
+  takeaway?: string;
   links?: { label: string; href: string }[];
 }
 
@@ -23,6 +22,7 @@ export const PROJECTS: Project[] = [
     description: "I took a version of Ultimate Tic-Tac-Toe I played with friends at school and put it online. SOX has timed matches, matchmaking, computer opponents, and move-by-move review.",
     challenge: "The previous move determines which of nine boards you can play in next. The engine has to track that constraint when evaluating a position, and players need to understand why it recommends a move.",
     solution: "The engine skips equivalent rotations and reflections at the root. In one symmetric opening fixture, that reduced the number of searched nodes from 1,492 to 376 at the same depth and score. Reviews expose the suggested line, search depth, and proof status. Players can reconnect to a live game while the same backend process is running.",
+    takeaway: "Search improved on a controlled fixture. The live backend can still lose unfinished matches on restart.",
     links: [
       { label: "Play SOX", href: "https://soxc.vercel.app/" },
       { label: "Source code", href: "https://github.com/Aadi-Gorasia/SOX" },
@@ -38,6 +38,7 @@ export const PROJECTS: Project[] = [
     description: "I wanted one PDF to open each morning instead of piecing together assignments, test notices, and textbook pages by hand.",
     challenge: "The system has to tell scheduled work apart from backlog, find the corresponding pages, and recognize when a worksheet is too ambiguous to grade with confidence.",
     solution: "The workflow combines coursework and exam notices, assembles a practice packet, and uses Ollama on my Mac for planning and review. In one documented pilot it built a chemistry packet and withheld a grading verdict when it could not locate the exact question boundaries.",
+    takeaway: "The first useful output was a printable packet. The review step needs stronger evidence before it can grade unfamiliar worksheets.",
     links: [{ label: "Source and workflow notes", href: "https://github.com/Aadi-Gorasia/JEEPrepAgent" }],
   },
   {
@@ -81,5 +82,65 @@ export const PROJECTS: Project[] = [
     description: "A group hardware project that I wrote about after a soldering session went wrong.",
     challenge: "Four of us took turns trying to attach three wires to a Nano. The board briefly lit up after we connected the battery, then began to smoke.",
     solution: "We disconnected the battery. I recorded what happened in a build note, including the moment we mistook a lit LED for a successful test.",
+  },
+  {
+    slug: "standardco",
+    title: "StandardCo",
+    category: "Web tools",
+    status: "Editor prototype",
+    tech: ["Vue", "TypeScript", "Django", "Vite"],
+    description: "A visual website editor that explores what it takes to turn a blank canvas into a page someone can take with them.",
+    challenge: "Dragging an element is straightforward until selection, resize handles, zoom, and the properties panel all need to agree about the same scene.",
+    solution: "The Vue editor separates the canvas from the controls that edit its state. The project pairs that frontend with a Django backend for accounts, projects, and website generation.",
+    takeaway: "The hard part of a visual editor is keeping interaction and state in sync. Moving a box is only the first interaction.",
+    links: [{ label: "View repository", href: "https://github.com/Aadi-Gorasia/StandardCo" }],
+  },
+  {
+    slug: "school-website",
+    title: "PICT Model School Website",
+    category: "Web tools",
+    status: "Student collaboration",
+    tech: ["HTML", "CSS", "JavaScript"],
+    description: "Laukik Kolte and I built a school website and wrote a handover guide so staff could maintain it after us.",
+    challenge: "A school website has to work for families browsing it and for staff who need to change announcements and galleries later.",
+    solution: "We built a static site with separate sections for school information, facilities, and events. The handover explains where to edit news and gallery content and how to deploy the files on a web server.",
+    takeaway: "The handover was part of the project. A site should still be maintainable when its original developers leave.",
+    links: [{ label: "View code and handover", href: "https://github.com/IstoraTech/schoolwebsite" }],
+  },
+  {
+    slug: "clipboard-for-mac",
+    title: "Clipboard for Mac",
+    category: "Desktop tools",
+    status: "Native app prototype",
+    tech: ["Swift", "AppKit", "NSPasteboard"],
+    description: "A native macOS clipboard history utility so copying something new doesn’t mean losing the snippet you copied a minute ago.",
+    challenge: "Clipboard history gets noisy quickly. A copied URL, a code snippet, and a sentence should be easy to distinguish at a glance.",
+    solution: "The app watches changes to the macOS pasteboard, keeps up to 100 text entries in memory, skips duplicates at the top of the list, and classifies links, code, and plain text with lightweight rules.",
+    takeaway: "The classification is a heuristic, and the in-memory list is bounded. Those are simple defaults for a small desktop utility.",
+    links: [{ label: "Read the Swift source", href: "https://github.com/Aadi-Gorasia/clipboardForMac" }],
+  },
+  {
+    slug: "sox-engine",
+    title: "SOX Engine",
+    category: "Algorithms",
+    status: "Standalone experiment",
+    tech: ["C++", "Python", "Bitboards"],
+    description: "A separate engine experiment for Ultimate Tic-Tac-Toe with a C++ search core and Python interfaces.",
+    challenge: "Every move changes both the occupied cells and the small board the other player must use. A search engine needs to represent both without making each simulated move expensive.",
+    solution: "The repository separates bitboard representation, evaluation, and search into dedicated C++ modules. Python entry points and an HTTP bridge let other programs call the engine.",
+    takeaway: "This repository is an engine experiment alongside SOX. The live game's documented benchmark belongs to its own engine.",
+    links: [{ label: "Explore the engine source", href: "https://github.com/Aadi-Gorasia/SOX-Engine" }],
+  },
+  {
+    slug: "jarvisos",
+    title: "JarvisOS",
+    category: "Research prototypes",
+    status: "Text-only prototype",
+    tech: ["Python", "SQLite", "OpenAI API"],
+    description: "I explored whether an original Google Home Mini could run a custom assistant and built a text-based core as a first milestone.",
+    challenge: "A working assistant on a development machine cannot establish whether the original speaker can run it. The device and its firmware have to be verified separately.",
+    solution: "The prototype stores conversations in SQLite and exposes two allow-listed tools, a calculator and a clock. The repository also documents the open hardware and firmware questions.",
+    takeaway: "The text prototype runs separately from the target hardware. Voice and deployment to the speaker are still open.",
+    links: [{ label: "View code and feasibility notes", href: "https://github.com/Aadi-Gorasia/justAGoogleThing" }],
   },
 ];
