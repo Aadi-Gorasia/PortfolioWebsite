@@ -71,6 +71,7 @@ export const PROJECTS: Project[] = [
     description: "My team investigated how a shield prototype bounced and recovered its shape after impact.",
     challenge: "We wanted to see how the behaviour of our own materials compared with a reference build.",
     solution: "We tested a prototype with an aluminium plate, a plastic rim, and an elastic layer made from erasers. I documented the setup, material choices, observed readings, and comparison calculations in the team report.",
+    links: [{ label: "Read the project report (PDF)", href: "/Aadi_Gorasia_Physics_Project_Redacted.pdf" }],
   },
   {
     slug: "gesture-control-car",
