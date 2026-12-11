@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
@@ -55,7 +55,7 @@ function SelectedWork() {
   const move = (direction: number) => setActive((index) => (index + direction + featured.length) % featured.length);
 
   return (
-    <section id="projects" aria-labelledby="selected-heading" className="site-wrap studio-section">
+    <section id="projects" data-reveal aria-labelledby="selected-heading" className="site-wrap studio-section">
       <div className="studio-section-head">
         <h2 id="selected-heading">Selected work</h2>
         <Link className="studio-link" to="/projects">All {PROJECTS.length} projects <span aria-hidden="true">↗</span></Link>
@@ -70,7 +70,7 @@ function SelectedWork() {
             </button>
           ))}
         </div>
-        <article className="studio-project-panel">
+        <article className="studio-project-panel" key={project.slug}>
           <div className="studio-preview-controls">
             <span className="studio-kicker">{project.category}</span>
             <div>
@@ -90,12 +90,27 @@ function SelectedWork() {
 }
 
 function HomePage() {
+  const home = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = home.current;
+    if (!root || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.18 });
+    for (const section of root.querySelectorAll("[data-reveal]")) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main id="content" className="studio-home">
+    <main ref={home} id="content" className="studio-home">
       <section id="about" className="site-wrap studio-hero">
         <div className="studio-hero-copy">
           <p className="studio-kicker">Pune, India</p>
-          <h1>Aadi<br />Gorasia<span aria-hidden="true">.</span></h1>
+          <h1 aria-label="Aadi Gorasia"><span className="hero-line"><span>Aadi</span></span><span className="hero-line"><span>Gorasia<span className="hero-period" aria-hidden="true">.</span></span></span></h1>
           <p className="studio-intro">I build games, study tools, and mechanical assemblies. I also write poetry.</p>
           <button type="button" className="studio-link" onClick={() => document.getElementById("projects")?.scrollIntoView()}>Explore selected work <span aria-hidden="true">↓</span></button>
         </div>
@@ -104,7 +119,7 @@ function HomePage() {
         </figure>
       </section>
       <SelectedWork />
-      <section id="work" className="site-wrap studio-section">
+      <section id="work" data-reveal className="site-wrap studio-section">
         <div className="studio-feature">
           <div>
             <p className="studio-kicker">Local study automation</p>
@@ -120,7 +135,7 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <section id="editorial" className="site-wrap studio-section">
+      <section id="editorial" data-reveal className="site-wrap studio-section">
         <div className="studio-section-head">
           <h2>Build notes and poetry</h2>
           <div className="studio-editorial-links">
@@ -144,11 +159,14 @@ function RouteScroll() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <div className="studio-site">
       <RouteScroll />
       <SiteHeader />
-      <div className="studio-route">
+      <div className="studio-scroll-progress" aria-hidden="true" />
+      <div className="studio-route" key={pathname}>
         <Suspense fallback={<div className="studio-loading" role="status">Loading…</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />

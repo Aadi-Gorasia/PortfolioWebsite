@@ -261,3 +261,57 @@ h6 {
   html { scroll-behavior: auto; }
   .studio-site *, .studio-site *::before, .studio-site *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* Motion is driven by short CSS animations and one-shot intersections. */
+.studio-hero .hero-line { display: block; overflow: hidden; line-height: .94; padding-inline-end: .13em; color: inherit; }
+.studio-hero .hero-line > span { display: block; color: inherit; }
+.studio-hero .hero-line .hero-period { color: var(--studio-accent); }
+.studio-scroll-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero .hero-line > span { animation: studio-title-in 780ms cubic-bezier(.16, 1, .3, 1) both; }
+  .studio-hero .hero-line + .hero-line > span { animation-delay: 95ms; }
+  .studio-hero-copy > :is(.studio-kicker, .studio-intro, .studio-link) { animation: studio-rise 650ms 130ms cubic-bezier(.2, .8, .2, 1) both; }
+  .studio-hero-copy > .studio-link { animation-delay: 220ms; }
+  .studio-portrait { position: relative; isolation: isolate; }
+  .studio-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--studio-paper);
+    transform-origin: right;
+    animation: studio-curtain 850ms 80ms cubic-bezier(.76, 0, .24, 1) both;
+  }
+  .studio-portrait img { animation: studio-photo-in 1100ms cubic-bezier(.2, .75, .25, 1) both; }
+  .studio-route > :is(main, div):not(.studio-home) { animation: studio-rise 320ms ease-out both; }
+  .studio-project-panel { animation: studio-panel-in 270ms ease-out both; }
+  .studio-project-list button > span:last-child { transition: transform 180ms ease-out; }
+  .studio-project-list button:hover > span:last-child { transform: translate(3px, -3px); }
+  .in-view > :is(.studio-section-head, .studio-index, .studio-feature) { animation: studio-rise 540ms cubic-bezier(.2, .8, .2, 1) both; }
+  .in-view > .studio-index { animation-delay: 75ms; }
+
+  @supports (animation-timeline: scroll()) {
+    .studio-scroll-progress {
+      display: block;
+      position: fixed;
+      z-index: 120;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--studio-accent);
+      transform-origin: left;
+      pointer-events: none;
+      animation: studio-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    .studio-hero-copy { animation: studio-hero-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+  }
+}
+
+@keyframes studio-title-in { from { transform: translateY(108%); } to { transform: translateY(0); } }
+@keyframes studio-curtain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes studio-photo-in { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes studio-rise { from { opacity: .25; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes studio-panel-in { from { opacity: .45; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes studio-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes studio-hero-drift { from { transform: translateY(0); } to { transform: translateY(-36px); } }
