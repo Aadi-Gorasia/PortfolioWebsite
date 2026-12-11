@@ -89,7 +89,11 @@ function SelectedWork() {
   );
 }
 
+let hasPlayedOpening = false;
+
 function HomePage() {
+  const [opening, setOpening] = useState(() => !hasPlayedOpening && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => { hasPlayedOpening = true; }, []);
   const home = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = home.current;
@@ -106,7 +110,16 @@ function HomePage() {
   }, []);
 
   return (
-    <main ref={home} id="content" className="studio-home">
+    <main ref={home} id="content" className={opening ? "studio-home studio-opening" : "studio-home"}>
+      {opening && (
+        <div className="opening-frame" aria-hidden="true" onAnimationEnd={(event) => {
+          if (event.animationName === "opening-exit") setOpening(false);
+        }}>
+          <div className="opening-panel opening-panel-top" />
+          <div className="opening-panel opening-panel-bottom" />
+          <div className="opening-monogram"><span>A</span><span>G</span><i /></div>
+        </div>
+      )}
       <section id="about" className="site-wrap studio-hero">
         <div className="studio-hero-copy">
           <p className="studio-kicker">Pune, India</p>
