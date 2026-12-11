@@ -1,5 +1,4 @@
 import { lazy, Suspense, useMemo, type ComponentPropsWithoutRef, type ComponentType, type LazyExoticComponent } from "react";
-import { motion } from "framer-motion";
 import { useParams, Link } from "react-router-dom";
 import { getBlogPosts } from "@/lib/blog-utils";
 
@@ -44,72 +43,26 @@ export default function BlogPost() {
 
   const Content = slug ? mdxPages[`../content/blog/${slug}.mdx`] : undefined;
 
-  if (!post) return <div className="flex min-h-screen items-center justify-center text-[#D6B97A] font-mono text-xl">Post not found</div>;
+  if (!post || !Content) return <main className="site-wrap writing-page"><h1>Post not found</h1><Link className="studio-link" to="/blog">Back to writing ↗</Link></main>;
 
   return (
-
-    <div className="relative min-h-screen bg-[#050505] text-[#F3EFE6] selection:bg-[#D6B97A] selection:text-[#000] overflow-x-hidden">
-      <nav className="fixed top-0 inset-x-0 h-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] flex items-center justify-between px-5 md:h-20 md:px-12 z-[105] mix-blend-difference">
-        <Link to="/blog" className="border-b border-[#F3EFE6]/60 pb-1 font-mono text-[10px] uppercase tracking-widest">
-            ← Back to writing
-        </Link>
-      </nav>
-
-      <header className="relative min-h-[55svh] flex flex-col justify-center py-28 md:py-32 px-5 sm:px-6 md:px-12 max-w-[1800px] mx-auto">
-        <div className="z-10">
-            <p className="mb-6 font-mono tracking-[0.2em] text-[10px] uppercase text-[#D6B97A]">{post.category}</p>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-5xl text-[clamp(3rem,12vw,8rem)] font-bold leading-[0.9] tracking-tighter break-words"
-            >
-                {post.title.split(' ').map((word, i) => (
-                    <span key={i} className="inline-block mr-[0.2em]">
-                        {word}
-                    </span>
-                ))}
-            </motion.h1>
+    <main className="site-wrap writing-page">
+      <header className="writing-article-header">
+        <div>
+          <Link className="studio-link" to="/blog">← All writing</Link>
+          <p className="studio-kicker">{post.category}</p>
+          <h1>{post.title}</h1>
+          <p className="writing-deck">{post.description}</p>
         </div>
-
+        {post.coverImage && <img src={post.coverImage} alt="" decoding="async" />}
       </header>
-
-      <main className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 max-w-[1800px] mx-auto px-5 sm:px-6 md:px-12 pb-32 md:pb-48">
-        
-        <div className="mx-auto w-full max-w-3xl">
-            {Content && (
-                <Suspense fallback={<ArticleLoader />}>
-                    <motion.article
-                      initial={{ opacity: 0, y: 18 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.05 }}
-                      transition={{ duration: 0.55, ease: "easeOut" }}
-                      className="prose prose-invert prose-base md:prose-2xl max-w-none"
-                    >
-                        <Content components={MDXComponents} />
-                    </motion.article>
-                </Suspense>
-            )}
-        </div>
-      </main>
-
-      <footer className="relative py-24 md:py-48 border-t border-[#F3EFE6]/10 overflow-hidden bg-[#0a0a0a]">
-        <div className="max-w-[1800px] mx-auto px-6 text-center relative z-10">
-            <div className="inline-block">
-                <h2 className="px-5 text-4xl md:text-8xl font-semibold tracking-tighter mb-8">End of post</h2>
-            </div>
-            <div className="flex justify-center gap-8 font-mono text-xs uppercase tracking-widest text-white/55">
-                <Link to="/blog" className="hover:text-[#D6B97A] transition-colors underline underline-offset-4">All writing</Link>
-                <button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className="hover:text-[#D6B97A] transition-colors underline underline-offset-4">Back to top</button>
-            </div>
-        </div>
-      </footer>
-    </div>
+      <div className="writing-reading-grid">
+        <aside><p className="studio-kicker">Written by</p><p>Aadi Gorasia</p></aside>
+        <Suspense fallback={<p role="status">Loading article…</p>}>
+          <article className="writing-prose"><Content components={MDXComponents} /></article>
+        </Suspense>
+      </div>
+      <Link className="studio-link" to="/blog">← All writing</Link>
+    </main>
   );
-}
-
-function ArticleLoader() {
-    return (
-        <p className="py-16 text-center font-mono text-sm text-[#D6B97A]">Loading article...</p>
-    )
 }
