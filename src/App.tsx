@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
 const paperStyles = `
-html,body{background:#302c26;scroll-padding-top:100px;scrollbar-color:#a68c72 #302c26}
+html,body{background:#302c26;scroll-padding-top:0px;scrollbar-color:#a68c72 #302c26}
 .studio-site{--studio-bg:#eee5d4;--studio-panel:#e3d5bc;--studio-paper:#f5ecd9;--studio-ink:#302a24;--studio-muted:#665d50;--studio-accent:#9b3f2d;--studio-line:#63513c40;background:#302c26;color:var(--studio-ink);font-family:'DM Sans',sans-serif;min-height:100svh;color-scheme:light;--ease:cubic-bezier(.23,1,.32,1)}
 .studio-site :is(h1,h2,h3,h4){font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
 .studio-site .studio-route h1{font-size:clamp(3rem,7vw,6rem);line-height:1.05}
@@ -183,8 +183,8 @@ function HomePage() {
         </section>
         <section className="paper-panel" style={{zIndex:3}}>
           <div className="page-surface paper-workbench"><h2 className="paper-page-title">On the workbench.</h2><div className="workbench-pictures">
-            <Link to="/projects/gesture-control-car"><figure className="polaroid"><img src="/gesturecontrolcar.png" alt="The gesture-controlled car and its controller" loading="lazy" /><figcaption>Gesture Control Car</figcaption></figure></Link>
-            {pathfinding && <Link to={`/projects/${pathfinding.slug}`}><figure className="polaroid"><img src={pathfinding.coverImage} alt="A-star pathfinding visualizer showing a maze" loading="lazy" /><figcaption>A* Pathfinding Visualizer</figcaption></figure></Link>}
+            <Link to="/projects/gesture-control-car"><figure className="polaroid"><img src="/gesturecontrolcar.png" alt="The gesture-controlled car and its controller" loading="eager" /><figcaption>Gesture Control Car</figcaption></figure></Link>
+            {pathfinding && <Link to={`/projects/${pathfinding.slug}`}><figure className="polaroid"><img src={pathfinding.coverImage} alt="A-star pathfinding visualizer showing a maze" loading="eager" /><figcaption>A* Pathfinding Visualizer</figcaption></figure></Link>}
           </div></div>
         </section>
         <section id="work" className="paper-panel" style={{zIndex:4}}><div className="page-surface paper-workflow">
