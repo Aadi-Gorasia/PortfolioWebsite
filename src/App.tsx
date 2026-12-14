@@ -63,7 +63,7 @@ html,body{background:#302c26;scroll-padding-top:100px;scrollbar-color:#a68c72 #3
 .workbench-pictures{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center;margin:3rem 0 1rem}
 .workbench-pictures a:first-child .polaroid{transform:rotate(-4deg)}
 .workbench-pictures a:last-child .polaroid{transform:rotate(5deg)}
-.workbench-pictures img{aspect-ratio:1.35;object-fit:contain;background:#eee9dd}
+.workbench-pictures img{height:clamp(200px,28vh,300px);aspect-ratio:auto;object-fit:contain;background:#eee9dd}
 .workbench-pictures figcaption{padding:18px 0 0;font-family:'Fraunces',Georgia,serif;font-size:20px}
 .paper-workflow{--sheet:#e9e5d1}
 .paper-workflow .studio-feature{gap:3rem;margin-top:2rem;align-items:start}
