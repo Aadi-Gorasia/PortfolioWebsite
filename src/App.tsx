@@ -1,35 +1,53 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
-const folioStyles = `
-.studio-site:has(.folio-home){--studio-bg:#f7f6ef;--studio-panel:#ecece4;--studio-paper:#e6e8e2;--studio-ink:#171915;--studio-muted:#55584e;--studio-accent:#193ef1;--studio-line:#17191540;color-scheme:light}
-.folio-home{background:#f7f6ef;color:#171915}
-.folio-home .studio-hero{grid-template-columns:1.05fr 1fr;align-items:center;padding-block:clamp(3rem,6vw,6rem);gap:3vw}
-.folio-home .studio-hero h1{font:500 clamp(5rem,12vw,13rem)/.87 Arial,sans-serif;letter-spacing:-.09em}
-.folio-home .hero-line{padding-block:.04em;overflow:visible;line-height:.87}
-.folio-home .hero-line em{font:italic 400 1em/.87 Georgia,serif;letter-spacing:-.075em}
-.folio-home .studio-intro{max-width:30ch;font-size:clamp(1.1rem,1.6vw,1.55rem);margin-top:1.7rem}
-.folio-home .studio-hero-copy>.studio-link{background:#193ef1;border:0;border-radius:100px;padding:14px 24px;color:#fff;gap:2rem;transition:background .2s}
-.folio-home .studio-hero-copy>.studio-link:hover{background:#171915}
-.folio-drawing{margin:0;min-width:0;color:#193ef1}
-.folio-drawing button{display:block;width:100%;cursor:pointer;background:transparent;border:0;padding:0;color:inherit}
-.folio-drawing svg{display:block;width:100%;overflow:visible}
-.folio-caption{display:flex;justify-content:space-between;margin:18px 3% 0;font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#171915}
-.folio-caption>span{color:#193ef1}
-.folio-orbit{animation:folio-spin 90s linear infinite}
-.folio-orbit ellipse{transition:ry .6s,transform .6s}
-@keyframes folio-spin{to{transform:rotate(360deg)}}
-.folio-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.folio-project{display:flex;flex-direction:column;min-height:280px;padding:clamp(1.5rem,3vw,3rem);border:1px solid var(--studio-line);background:var(--studio-panel);transition:background .2s,transform .2s;color:var(--studio-ink)}
-.folio-project:hover{background:#e1e4f3;transform:translateY(-4px)}
-.folio-project small{font:11px/1.5 ui-monospace,monospace;color:#193ef1;text-transform:uppercase;letter-spacing:.06em}
-.folio-project h3{font:500 clamp(1.8rem,3vw,3.4rem)/1.03 Arial,sans-serif;letter-spacing:-.055em;margin:1.5rem 0 1rem}
-.folio-project p{max-width:48ch;color:var(--studio-muted);margin:0 0 2rem}
-.folio-project>span{margin-top:auto;color:#193ef1}
-.folio-home :is(a,button):focus-visible{outline:2px solid #193ef1;outline-offset:6px}
-@media(max-width:740px){.folio-home .studio-hero{grid-template-columns:1fr;gap:2.5rem}.folio-home .studio-hero h1{font-size:clamp(5rem,23vw,9rem)}.folio-drawing{width:min(100%,460px);margin:auto}.folio-grid{grid-template-columns:1fr;gap:1rem}.folio-project{min-height:240px}}
-@media(prefers-reduced-motion:reduce){.folio-orbit{animation:none}.folio-home *{transition:none!important}}
+const sharedStyles = `
+html,body{background:#141615}
+.studio-site{--studio-bg:#141615;--studio-panel:#1b1e1c;--studio-paper:#232824;--studio-ink:#f0f1e9;--studio-muted:#b0b8ae;--studio-accent:#c2d0b4;--studio-line:#d5dfce26;color-scheme:dark;min-height:100svh;font-family:system-ui,sans-serif}
+.studio-site .site-wrap{width:min(100% - 3rem,75rem)}
+.studio-site :is(h1,h2,h3,h4){font-family:system-ui,sans-serif;letter-spacing:-.055em;font-weight:600}
+.studio-site .studio-route h1{font-size:clamp(3rem,7vw,6rem);line-height:1.02;letter-spacing:-.065em}
+.studio-site .studio-section h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.08;letter-spacing:-.05em}
+.studio-site .site-nav{min-height:88px}
+.studio-site .site-wordmark{font-size:18px;letter-spacing:-.045em}
+.studio-site .site-nav-links a{font-size:14px;border-bottom:1px solid transparent}
+.studio-site .site-nav-links a.current{border-color:var(--studio-accent)}
+.studio-site .studio-home{background:var(--studio-bg);color:var(--studio-ink)}
+.studio-site .studio-hero{grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(3rem,6vw,6rem)}
+.studio-site .studio-hero h1{font-size:clamp(4.5rem,9.5vw,8.5rem);line-height:.98;font-weight:550;margin:1.2rem 0 1.6rem;letter-spacing:-.065em}
+.studio-site .studio-hero .hero-line{line-height:.98;overflow:visible;padding:0}
+.studio-site .studio-hero h1 span{color:var(--studio-ink)}
+.studio-site .studio-hero h1 .hero-line:last-child span{color:var(--studio-accent)}
+.studio-site .studio-hero-copy{animation:none}
+.studio-site .studio-intro{font-size:clamp(1rem,1.65vw,1.25rem);line-height:1.7;max-width:34ch}
+.studio-site .studio-portrait{aspect-ratio:1;max-width:440px;width:100%;justify-self:end;margin:0;border:1px solid var(--studio-line)}
+.studio-site .studio-portrait img{object-position:72% center;filter:grayscale(.8);animation:none}
+.studio-site .studio-portrait::after{display:none}
+.studio-site .studio-link{color:var(--studio-accent);border-bottom:1px solid var(--studio-line);font-size:14px;gap:1.5rem;transition:color .18s,border-color .18s}
+.studio-site .studio-link:hover{color:var(--studio-ink);border-color:var(--studio-ink)}
+.studio-site .studio-hero .studio-link{margin-top:1.2rem;padding-block:8px}
+.studio-site .studio-section{padding-block:clamp(3rem,6vw,5rem)}
+.studio-site .studio-section-head{margin-bottom:2rem}
+.studio-site .folio-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.studio-site .folio-project{display:flex;flex-direction:column;min-height:300px;padding:clamp(1.5rem,3vw,2.5rem);background:var(--studio-panel);border:1px solid var(--studio-line);color:var(--studio-ink);transition:border-color .18s,background .18s}
+.studio-site .folio-project:hover{background:#242a25;border-color:#c2d0b480}
+.studio-site .folio-project small{font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--studio-accent)}
+.studio-site .folio-project h3{font-size:clamp(1.7rem,2.5vw,2.5rem);line-height:1.12;margin:1.5rem 0 1rem}
+.studio-site .folio-project p{font-size:16px;line-height:1.7;color:var(--studio-muted);max-width:48ch;margin:0 0 2rem}
+.studio-site .folio-project>span{margin-top:auto;font-size:14px;color:var(--studio-accent)}
+.studio-site .studio-feature{gap:clamp(2rem,6vw,6rem)}
+.studio-site .studio-feature p:not(.studio-kicker){font-size:16px;line-height:1.7}
+.studio-site .studio-steps summary{font-size:16px;font-weight:500;padding-block:1.2rem}
+.studio-site .site-footer-inner{min-height:120px;padding-block:1.5rem}
+.studio-site .writing-masthead,.studio-site .writing-article-header{padding-bottom:2.5rem;gap:3rem}
+.studio-site .writing-entry-text h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1}
+.studio-site .writing-article-body{line-height:1.85}
+.studio-site .writing-article-body h2{font-size:clamp(1.4rem,2.5vw,2rem);letter-spacing:-.025em}
+.studio-site .studio-route [class~="text-white"]{color:var(--studio-ink)}
+.studio-site .studio-route [class~="bg-black"]{background:var(--studio-bg)}
+@media(max-width:740px){.studio-site .site-wrap{width:calc(100% - 2.5rem)}.studio-site .site-nav{min-height:72px;gap:.5rem}.studio-site .studio-hero{grid-template-columns:1fr;gap:2.5rem}.studio-site .studio-hero h1{font-size:clamp(4rem,17vw,7rem)}.studio-site .studio-portrait{max-width:none;aspect-ratio:4/3}.studio-site .folio-grid{grid-template-columns:1fr}.studio-site .folio-project{min-height:260px}.studio-site .site-footer-inner{gap:1.2rem}.studio-site .writing-masthead,.studio-site .writing-article-header{grid-template-columns:1fr;gap:1.5rem}.studio-site .studio-feature{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.studio-site *{animation:none!important;transition:none!important}}
 `;
 
 const BlogListing = lazy(() => import("./pages/BlogListing"));
@@ -101,7 +119,6 @@ function SelectedWork() {
 }
 
 function HomePage() {
-  const [form, setForm] = useState(0);
   const home = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = home.current;
@@ -122,20 +139,12 @@ function HomePage() {
       <section id="about" className="site-wrap studio-hero">
         <div className="studio-hero-copy">
           <p className="studio-kicker">Pune, India</p>
-          <h1 aria-label="Aadi Gorasia"><span className="hero-line"><span>Aadi</span></span><span className="hero-line"><em>Gorasia</em></span></h1>
+          <h1 aria-label="Aadi Gorasia"><span className="hero-line"><span>Aadi</span></span><span className="hero-line"><span>Gorasia</span></span></h1>
           <p className="studio-intro">I build games, study tools, and mechanical assemblies. I also write poetry.</p>
           <button type="button" className="studio-link" onClick={() => document.getElementById("projects")?.scrollIntoView()}>Explore selected work <span aria-hidden="true">↓</span></button>
         </div>
-        <figure className="folio-drawing">
-          <button type="button" aria-label="Change geometric drawing" onClick={() => setForm(value => (value + 1) % 3)}>
-            <svg viewBox="-225 -225 450 450" fill="none" stroke="currentColor" aria-hidden="true">
-              <path d="M-219 -210h18m-9 -9v18M201 -210h18m-9 -9v18M201 210h18m-9 -9v18M-219 210h18m-9 -9v18" />
-              <g className="folio-orbit">
-                {Array.from({length:90}, (_,i) => <ellipse key={i} rx="142" ry={[57,90,32][form]} strokeWidth="1.1" transform={`rotate(${i*4}) rotate(${[34,80,8][form]+22*Math.sin(i*Math.PI/15)}) translate(60 0)`} />)}
-              </g>
-            </svg>
-            <span className="folio-caption">Fig. 0{form+1} / {["Orbit","Bloom","Flux"][form]}<span>↻ Change form</span></span>
-          </button>
+        <figure className="studio-portrait">
+          <img src="/aboutPhoto.jpeg" alt="Aadi Gorasia" fetchPriority="high" decoding="async" />
         </figure>
       </section>
       <SelectedWork />
@@ -183,7 +192,7 @@ export default function App() {
 
   return (
     <div className="studio-site">
-      <style>{folioStyles}</style>
+      <style>{sharedStyles}</style>
       <RouteScroll />
       <SiteHeader />
       <div className="studio-scroll-progress" aria-hidden="true" />
