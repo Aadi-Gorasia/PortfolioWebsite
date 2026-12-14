@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
 const galleryStyles = `
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap');
+
 html,body{background:#161716;scrollbar-color:#686b62 #161716}
 .studio-site{--studio-bg:#161716;--studio-panel:#20221f;--studio-paper:#292c26;--studio-ink:#f0eee7;--studio-muted:#b8bcb2;--studio-accent:#eea878;--studio-line:#e5e8dc30;--ease:cubic-bezier(.23,1,.32,1);font-family:'DM Sans',sans-serif;color-scheme:dark;min-height:100svh}
 .studio-site :is(h1,h2,h3,h4){font-family:'Instrument Sans',sans-serif;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
@@ -14,6 +14,7 @@ html,body{background:#161716;scrollbar-color:#686b62 #161716}
 .studio-site .site-nav-links a.current{border-color:var(--studio-accent)}
 .studio-site .studio-route h1{font-size:clamp(3rem,7vw,6rem);line-height:1.04;letter-spacing:-.035em}
 .studio-site .studio-link{min-height:44px;font-size:14px;color:var(--studio-ink);border-bottom:1px solid var(--studio-line);text-underline-offset:5px;transition:border-color 180ms var(--ease),color 180ms var(--ease)}
+.studio-site .studio-link svg{width:20px;height:20px;flex-shrink:0}
 .studio-site .studio-link:hover{color:var(--studio-accent);border-color:var(--studio-accent)}
 .studio-site :is(button,input,textarea){font-family:inherit}
 .studio-site button:active{transform:scale(.97)}
@@ -189,6 +190,7 @@ export default function App() {
 
   return (
     <div className="studio-site">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" />
       <style>{galleryStyles}</style>
       <RouteScroll />
       <SiteHeader />
