@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
@@ -53,21 +53,48 @@ function SiteFooter() {
 }
 
 function SelectedWork() {
+  const [active, setActive] = useState(0);
+  const rows = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rows.current;
+    if (!root || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
+      }
+    }, { rootMargin: "-35% 0px -45% 0px" });
+    root.querySelectorAll("[data-index]").forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
+
+  const project = featured[active];
   return (
-    <section id="projects" data-reveal aria-labelledby="selected-heading" className="site-wrap studio-section">
+    <section id="projects" aria-labelledby="selected-heading" className="site-wrap studio-section project-sequence">
       <div className="studio-section-head">
         <h2 id="selected-heading">Selected work</h2>
         <Link className="studio-link" to="/projects">All {PROJECTS.length} projects <span aria-hidden="true">↗</span></Link>
       </div>
-      <div className="folio-grid">
-        {featured.map((project) => (
-          <Link className="folio-project" key={project.slug} to={`/projects/${project.slug}`}>
-            <small>{project.category}</small>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <span>Read case study ↗</span>
-          </Link>
-        ))}
+      <div className="sequence-layout">
+        <div className="sequence-preview" aria-hidden="true">
+          <div className="sequence-art" key={project.slug}>
+            {project.coverImage
+              ? <img src={project.coverImage} alt="" loading="lazy" />
+              : <div className="sequence-type"><span>{project.category}</span><strong>{project.title}</strong></div>}
+          </div>
+          <div className="sequence-caption"><span>{project.category}</span><span>{String(active + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}</span></div>
+        </div>
+        <div className="sequence-rows" ref={rows}>
+          {featured.map((item, index) => (
+            <Link className={`folio-project ${active === index ? "sequence-active" : ""}`} data-index={index}
+              key={item.slug} to={`/projects/${item.slug}`} onFocus={() => setActive(index)}>
+              <small>{item.category}</small>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <span>Read case study ↗</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
