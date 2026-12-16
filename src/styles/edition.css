@@ -139,3 +139,61 @@ html, body { background: #ede9df; }
 @media(prefers-reduced-motion:reduce) {
   .studio-site .sequence-art { animation: none; }
 }
+
+/* A field guide to projects, set on an invented planet. */
+.studio-site { --planet-ink:#f5eee3; --planet-muted:#cec3b4; --planet-accent:#d5f57b; }
+.studio-site .site-header { position:absolute; z-index:5; inset:0 0 auto; color:#fff7eb; border-color:#ffffff45; background:linear-gradient(#160f0c88,transparent); }
+.studio-site .site-nav-links a.current,.studio-site .site-nav-links a:hover {color:var(--planet-accent)}
+.studio-site .arrival-world { min-height:min(920px,100svh); position:relative; overflow:hidden; display:grid; align-items:center; background:#3d2118; color:var(--planet-ink); isolation:isolate; }
+.arrival-image,.arrival-grain { position:absolute; inset:0; z-index:-2; }
+.arrival-image { background:url('/orbit-dusk.png') center 56%/cover; transform:scale(1.08); animation:planet-arrive 2.4s cubic-bezier(.16,.72,.28,1) both; }
+.arrival-world:after { content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#17110dcc 0%,#17110d76 47%,transparent 100%),linear-gradient(0deg,#24120e88,transparent 34%); }
+.arrival-grain {z-index:0;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.arrival-copy { width:min(100% - 3rem,75rem);margin:7rem auto 5rem;position:relative;z-index:1; }
+.arrival-label,.arrival-coordinate,.world-index,.world-coordinates,.planetary-intro>span {font:11px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.arrival-label {display:block;color:#f4cfb1;animation:copy-arrive .8s .15s both}
+.arrival-copy h1 {font:400 clamp(5rem,14vw,13rem)/.78 Georgia,serif;letter-spacing:-.085em;margin:2.6rem 0 2rem;max-width:9ch}
+.arrival-copy h1 span,.arrival-copy h1 em {display:block;animation:copy-arrive 1s .25s both}
+.arrival-copy h1 em {font-weight:400;color:#e3b393;animation-delay:.4s}
+.arrival-copy p {font-size:clamp(1rem,1.6vw,1.25rem);max-width:32ch;color:#f1e5d8;line-height:1.65;animation:copy-arrive .8s .65s both}
+.arrival-copy>a {display:inline-flex;gap:1.4rem;align-items:center;margin-top:1.3rem;padding:1rem 0;color:var(--planet-accent);border-bottom:1px solid #d5f57b88;font-size:14px;animation:copy-arrive .8s .8s both}
+.arrival-coordinate {position:absolute;right:clamp(1.5rem,4vw,4rem);bottom:1.8rem;color:#f1dfc8}
+.planetary-work {background:#14120f;color:var(--planet-ink)}
+.planetary-intro {min-height:60vh;display:flex;flex-direction:column;justify-content:center;gap:2.5rem;width:min(100% - 3rem,75rem);margin:auto;color:#dbcbb9}
+.planetary-intro h2 {font:400 clamp(3.2rem,8vw,7rem)/.96 Georgia,serif;letter-spacing:-.065em;margin:0;color:#f3ebdf}
+.planetary-intro h2 em {color:#cf8962}
+.scroll-cue {color:var(--planet-accent)}
+.project-world {min-height:92svh;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:clamp(3rem,8vw,8rem) max(calc((100vw - 1200px)/2),6vw);border-top:1px solid #f2e2c21c;scroll-margin-top:2rem}
+.project-world:before {content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 28% 52%,var(--world-glow,#853d27) 0%,transparent 60%),linear-gradient(130deg,#171513,#261912 58%,#14120f)}
+.project-world:after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#15120f33,transparent 45%,#15120f22)}
+.world-2 {--world-glow:#244f4c}.world-3 {--world-glow:#695037}.world-4 {--world-glow:#494444}
+.world-art {grid-column:1;grid-row:1;aspect-ratio:1/1.02;width:min(100%,520px);justify-self:center;position:relative;display:grid;place-items:center}
+.world-art:before,.world-art:after {content:'';position:absolute;border:1px solid #f4dec635;border-radius:50%;width:76%;aspect-ratio:1;transform:rotate(-24deg) scaleY(.38)}
+.world-art:after {width:96%;transform:rotate(34deg) scaleY(.25);border-color:#d5f57b4d}
+.world-art img {width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 35px 45px #0008)}
+.world-object {width:44%;aspect-ratio:1;display:grid;place-items:center;position:relative;filter:drop-shadow(0 28px 24px #0008)}
+.world-object:before {content:'';position:absolute;inset:9%;border-radius:34% 66% 58% 42%;background:radial-gradient(circle at 35% 30%,#f1c58f,var(--world-glow) 58%,#16110f);transform:rotate(-28deg);box-shadow:inset -22px -18px 40px #120d0c88,0 0 70px color-mix(in srgb,var(--world-glow),transparent 40%)}
+.world-object span {z-index:1;color:#f8e9d3;font:italic clamp(3rem,8vw,7rem) Georgia,serif;opacity:.85}
+.world-copy {grid-column:2;grid-row:1;max-width:480px;padding:3rem 0}
+.world-index {color:#d5f57b}
+.world-copy h3 {font:400 clamp(3.5rem,7vw,7.5rem)/.9 Georgia,serif;letter-spacing:-.07em;margin:1.7rem 0}
+.world-copy p {font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.75;color:#d5c9bb;max-width:43ch}
+.world-copy>a {display:inline-flex;gap:1.5rem;margin-top:1.7rem;padding:.9rem 0;color:#d5f57b;border-bottom:1px solid #d5f57b88}
+.world-coordinates {position:absolute;bottom:1.5rem;left:clamp(1.5rem,4vw,4rem);color:#b8a99999}
+.project-world:nth-of-type(even) .world-art {grid-column:2}
+.project-world:nth-of-type(even) .world-copy {grid-column:1;grid-row:1}
+.all-projects {padding:7rem 1.5rem;text-align:center;background:#14120f}
+.all-projects a {font:clamp(2rem,5vw,4rem) Georgia,serif;color:#f3ebdf}
+@keyframes planet-arrive {from{transform:scale(1.18);filter:blur(5px);opacity:.6}to{transform:scale(1);filter:blur(0);opacity:1}}
+@keyframes copy-arrive {from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px) {
+ .arrival-world{min-height:92svh}.arrival-image{background-position:44% center}.arrival-world:after{background:linear-gradient(90deg,#17110dbb,transparent 120%),linear-gradient(0deg,#24120ecc,transparent 65%)}
+ .arrival-copy{width:calc(100% - 2.5rem);margin:8rem auto 5rem}.arrival-copy h1{font-size:clamp(5.1rem,20vw,8rem);margin:2rem 0}
+ .arrival-coordinate{font-size:9px}.planetary-intro{min-height:48svh;width:calc(100% - 2.5rem)}
+ .project-world,.project-world:nth-of-type(even){min-height:auto;min-height:88svh;grid-template-columns:1fr;gap:0;padding:3rem 1.5rem 5rem}
+ .world-art,.project-world:nth-of-type(even) .world-art{grid-column:1;grid-row:1;width:min(88vw,430px);margin:auto}
+ .world-copy,.project-world:nth-of-type(even) .world-copy{grid-column:1;grid-row:2;max-width:none;padding:0 0 2rem}
+ .world-copy h3{font-size:clamp(3.6rem,16vw,6rem);margin:1rem 0}
+ .world-coordinates{font-size:9px}.world-art img{width:64%;height:64%}
+}
+@media(prefers-reduced-motion:reduce){.arrival-image,.arrival-copy h1 span,.arrival-copy h1 em,.arrival-label,.arrival-copy p,.arrival-copy>a{animation:none!important}}
