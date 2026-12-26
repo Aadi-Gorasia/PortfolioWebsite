@@ -137,15 +137,10 @@ function HomePage() {
         <h2>From a question to a working system.</h2>
         <div className="story-text">
           <p>I’m Aadi Gorasia, a student in Pune, India. My interests sit between computer science, mechanical engineering, mathematics and literature. I like projects that begin with a practical question and give me a reason to learn something I could not do before.</p>
-          <details className="story-disclosure">
-            <summary><span>Read how it started</span><span className="disclosure-icon" aria-hidden="true">+</span></summary>
-            <div className="disclosure-body">
-              <p>I started programming during lockdown. The pleasure of making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. Over time, my projects grew from individual experiments into systems with different parts that had to work together.</p>
-              <p>At school, I played a version of Ultimate Tic-Tac-Toe with friends. I wanted to bring it online so two people could play in real time and examine the decisions behind each move. SOX took me into networking, game state and search algorithms. It also made me think about what happens when a player disconnects halfway through a match.</p>
-              <p>My study routine raised another question. Why should I spend time searching messages and textbook files before I can start practising? I first built JEEPrepAgent to assemble practice packets. As the workflow grew to include source indexing, verification, submissions and reporting, I archived that prototype and moved the work into JEE Study Hub. The hub makes uncertainty visible when a page cannot be interpreted confidently.</p>
-              <p>In AERODECK, I explored a quadcopter assembly in Fusion. Studying the movement of the landing gear and battery made the relationship between geometry and mechanical constraints tangible. I also write poetry, which gives me room to pay attention to small details and the ways people interpret an experience.</p>
-            </div>
-          </details>
+          <div className="story-chapters"><p>I started programming during lockdown. The pleasure of making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. Over time, my projects grew from individual experiments into systems with different parts that had to work together.</p>
+<p>At school, I played a version of Ultimate Tic-Tac-Toe with friends. I wanted to bring it online so two people could play in real time and examine the decisions behind each move. SOX took me into networking, game state and search algorithms. It also made me think about what happens when a player disconnects halfway through a match.</p>
+<p>My study routine raised another question. Why should I spend time searching messages and textbook files before I can start practising? I first built JEEPrepAgent to assemble practice packets. As the workflow grew to include source indexing, verification, submissions and reporting, I archived that prototype and moved the work into JEE Study Hub. The hub makes uncertainty visible when a page cannot be interpreted confidently.</p>
+<p>In AERODECK, I explored a quadcopter assembly in Fusion. Studying the movement of the landing gear and battery made the relationship between geometry and mechanical constraints tangible. I also write poetry, which gives me room to pay attention to small details and the ways people interpret an experience.</p></div>
         </div>
       </section>
       <SelectedWork />
@@ -154,20 +149,19 @@ function HomePage() {
         <h2>Inside the work</h2>
         <p className="notes-intro">Explore the decisions behind each project.</p>
         <div className="notes-list">
-          {featured.map(project => <details className="note-disclosure" key={project.slug}>
-            <summary>
-              <span><span className="studio-kicker">{project.category} · {project.status}</span><strong>{project.title}</strong></span>
-              <span className="disclosure-icon" aria-hidden="true">+</span>
-            </summary>
-            <div className="story-text disclosure-body">
+          {featured.map(project => <article className="project-chapter" key={project.slug}>
+            <header className="chapter-heading">
+              <p className="studio-kicker">{project.category} · {project.status}</p>
+              <h3>{project.title}</h3>
+              <Link className="studio-link" to={`/projects/${project.slug}`}>Full case study ↗</Link>
+            </header>
+            <div className="story-text chapter-prose">
               <p>{project.description}</p>
-              <h3>The challenge</h3><p>{project.challenge}</p>
-              <h3>The approach</h3><p>{project.solution}</p>
-              {project.takeaway && <><h3>What I learned</h3><p>{project.takeaway}</p></>}
-              <Link className="studio-link" to={`/projects/${project.slug}`}>Read the case study ↗</Link>
+              <h4>The challenge</h4><p>{project.challenge}</p>
+              <h4>The approach</h4><p>{project.solution}</p>
+              {project.takeaway && <><h4>What I learned</h4><p>{project.takeaway}</p></>}
             </div>
-          </details>)}
-        </div>
+          </article>)}
       </section>
       <section id="work" data-reveal className="site-wrap studio-section">
         <div className="studio-feature">
