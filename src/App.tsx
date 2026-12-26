@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 
 import "./styles/edition.css";
+import "./styles/desktop.css";
 
 
 const BlogListing = lazy(() => import("./pages/BlogListing"));
@@ -19,123 +20,60 @@ const featured = ["jee-prep-agent", "sox", "aerodeck", "shield-elasticity"].flat
 );
 
 function SiteHeader() {
-  const { pathname } = useLocation();
-  const inSection = (path: string) => pathname === path || pathname.startsWith(path + "/");
-
-  return (
-    <header className="site-header">
-      <nav aria-label="Main navigation" className="site-wrap site-nav">
-        <Link className="site-wordmark" to="/">Aadi Gorasia<span aria-hidden="true">.</span></Link>
-        <div className="site-nav-links">
-          <NavLink to="/projects" className={inSection("/projects") ? "current" : ""}>Work</NavLink>
-          <NavLink to="/blog" className={inSection("/blog") ? "current" : ""}>Writing</NavLink>
-          <NavLink to="/now" className={inSection("/now") ? "current" : ""}>Now</NavLink>
-        </div>
-      </nav>
-    </header>
-  );
+  return <header className="desktop-bar"><nav aria-label="Main navigation">
+    <Link to="/" className="desktop-brand">Aadi Gorasia</Link>
+    <Link to="/projects">Projects</Link><Link to="/blog">Writing</Link><Link to="/now">Now</Link>
+    <Link to="/contact" className="desktop-contact">Contact</Link>
+  </nav></header>;
 }
 
 function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="site-wrap site-footer-inner">
-        <Link className="site-wordmark" to="/">Aadi Gorasia<span aria-hidden="true">.</span></Link>
-        <nav aria-label="Footer navigation">
-          <Link to="/contact">Contact</Link>
-          <a href="https://github.com/Aadi-Gorasia">GitHub ↗</a>
-          <Link to="/privacy-policy">Privacy</Link>
-          <Link to="/terms-and-conditions">Terms</Link>
-        </nav>
-      </div>
-    </footer>
-  );
-}
-
-function SelectedWork() {
-  return (
-    <section id="projects" aria-label="Selected projects" className="planetary-work">
-      <div className="planetary-intro">
-        <span>FIELD NOTES · PUNE / EARTH</span>
-        <h2>Four things<br/><em>made from curiosity.</em></h2>
-        <span className="scroll-cue">SCROLL TO EXPLORE ↓</span>
-      </div>
-      {featured.map((project, index) => (
-        <article className={`project-world world-${index + 1}`} key={project.slug}>
-          <div className="world-art" aria-hidden="true">
-            {project.coverImage ? <img src={project.coverImage} alt="" loading="lazy"/> : <div className="world-object"><span>{String(index + 1).padStart(2,"0")}</span><i/></div>}
-          </div>
-          <div className="world-copy">
-            <span className="world-index">0{index + 1} / {project.category}</span>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <Link to={`/projects/${project.slug}`}>Enter project <span aria-hidden="true">↗</span></Link>
-          </div>
-          <span className="world-coordinates">EXHIBIT 0{index + 1} · AADI GORASIA</span>
-        </article>
-      ))}
-      <div className="all-projects"><Link to="/projects">Explore all {PROJECTS.length} projects ↗</Link></div>
-    </section>
-  );
+  return <footer className="desktop-footer"><Link to="/">Aadi Gorasia</Link>
+    <nav aria-label="Footer navigation"><Link to="/contact">Contact</Link>
+      <a href="https://github.com/Aadi-Gorasia">GitHub</a>
+      <Link to="/privacy-policy">Privacy</Link><Link to="/terms-and-conditions">Terms</Link>
+    </nav>
+  </footer>;
 }
 
 function HomePage() {
-  const home = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const root = home.current;
-    if (!root || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.18 });
-    for (const section of root.querySelectorAll("[data-reveal]")) observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <main ref={home} id="content" className="studio-home folio-home">
-      <section id="about" className="arrival-world">
-        <div className="arrival-image" aria-hidden="true"/>
-        <div className="arrival-grain" aria-hidden="true"/>
-        <div className="arrival-copy">
-          <span className="arrival-label">AADI GORASIA · PUNE, INDIA</span>
-          <h1 aria-label="Aadi Gorasia"><span>Aadi</span><em>Gorasia</em></h1>
-          <p>Building small worlds at the edge of engineering and imagination.</p>
-          <a href="#projects">Begin the descent <span>↓</span></a>
+  return <main id="content" className="desktop-home">
+    <section className="desktop-intro">
+      <div className="window-title"><span className="window-close" aria-hidden="true"/><strong>About Aadi Gorasia</strong><span className="window-zoom" aria-hidden="true"/></div>
+      <div className="intro-body">
+        <figure><img src="/aboutPhoto.jpeg" alt="Aadi Gorasia" fetchPriority="high"/><figcaption>Aadi Gorasia · Pune, India</figcaption></figure>
+        <div><p className="desktop-label">Personal portfolio</p>
+          <h1>Curiosity, made tangible.</h1>
+          <p className="intro-lead">I’m Aadi Gorasia, a student in Pune who builds software, explores mechanical engineering, and writes poetry.</p>
+          <button className="desktop-button" onClick={() => document.getElementById("story")?.scrollIntoView()}>Read my story ↓</button>
         </div>
-        <span className="arrival-coordinate">EXOPLANET 18.04° N / 73.85° E</span>
-      </section>
-      <SelectedWork />
-      <section id="work" data-reveal className="site-wrap studio-section">
-        <div className="studio-feature">
-          <div>
-            <p className="studio-kicker">Local study automation</p>
-            <h2>Inside<br />JEEPrepAgent</h2>
-            <p>From scattered coursework to one practice PDF. A real run produced 60 questions across three subjects in 16 pages.</p>
-            <Link className="studio-link" to="/projects/jee-prep-agent">Read the workflow <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="studio-steps">
-            <details><summary>Collect coursework</summary><p>Bring assignments, timetable entries, and textbook sources into a local index.</p></details>
-            <details><summary>Plan the session</summary><p>Rank work around classes, test topics, and available study time.</p></details>
-            <details><summary>Build the packet</summary><p>Check question regions and source matches before producing an iPad-ready PDF.</p></details>
-            <details><summary>Review the work</summary><p>Separate handwriting observation, solving, and verification. Uncertain work stays ungraded.</p></details>
-          </div>
-        </div>
-      </section>
-      <section id="editorial" data-reveal className="site-wrap studio-section">
-        <div className="studio-section-head">
-          <h2>Build notes and poetry</h2>
-          <div className="studio-editorial-links">
-            <Link className="studio-link" to="/blog/gestureControlCar">A Soldering Attempt ↗</Link>
-            <a className="studio-link" href="https://palerecrite.vercel.app/">Pale Recrite ↗</a>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+      </div>
+    </section>
+    <section id="story" className="reading-room">
+      <p className="desktop-label">My story</p><h2>How I came to build things</h2>
+      <p>I started programming during lockdown. What began as an attempt to make a computer do something interesting became a habit of taking ideas apart, working out how they function, and building a version I could use myself. I am drawn to the moment when an abstract idea becomes something another person can interact with.</p>
+      <p>At school, a game of Ultimate Tic-Tac-Toe gave me a reason to think about software as a shared experience. I wanted to bring the game online, where two people could play in real time and explore the decisions behind each move. That became SOX, a project that took me from game rules into networking, search algorithms and the practical difficulties of keeping a multiplayer session alive.</p>
+      <p>My own study routine raised a different question. Why should a student spend time searching through messages and textbook files before getting to the work itself? I built JEEPrepAgent to bring those sources together and assemble a practice packet. Its most useful lesson so far has been learning when the system should admit that it cannot confidently interpret a page.</p>
+      <p>My interests also extend to physical systems. In AERODECK I explored a quadcopter assembly in Fusion, studying how the landing gear and battery could move within the frame. Working in CAD made the relationship between geometry, motion and practical assembly constraints much more immediate.</p>
+      <p>I also write. Poetry gives me room to pay attention to small details and the ways people interpret an experience differently. I find that same attention useful when building software, where a confusing interaction can change how someone understands the whole system.</p>
+    </section>
+    <section id="projects" className="desktop-projects">
+      <div className="window-title"><span className="window-close" aria-hidden="true"/><strong>Selected projects</strong><span className="window-zoom" aria-hidden="true"/></div>
+      {featured.map(project => <article className="project-document" key={project.slug}>
+        <p className="desktop-label">{project.category} · {project.status}</p>
+        <h3>{project.title}</h3><p>{project.description}</p>
+        <p>{project.challenge}</p><p>{project.solution}</p>
+        {project.takeaway && <p>{project.takeaway}</p>}
+        <Link className="desktop-button" to={`/projects/${project.slug}`}>Read the case study ↗</Link>
+      </article>)}
+      <Link className="desktop-button" to="/projects">Browse all {PROJECTS.length} projects ↗</Link>
+    </section>
+    <section className="reading-room"><p className="desktop-label">Writing</p><h2>Another way of paying attention</h2>
+      <p>My writing explores observation, expectation and the gap between what people show and what they feel. In A Soldering Attempt I write about a hardware experiment with friends, including the moment we mistook a glowing LED for success.</p>
+      <Link className="desktop-button" to="/blog/gestureControlCar">Read A Soldering Attempt ↗</Link>
+      <a className="desktop-button" href="https://palerecrite.vercel.app/">Explore Pale Recrite ↗</a>
+    </section>
+  </main>;
 }
 
 function RouteScroll() {

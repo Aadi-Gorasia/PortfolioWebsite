@@ -1,0 +1,49 @@
+/* Desktop conventions inspired by the 1987 Apple Human Interface Guidelines */
+html,body {background:#d5d5d5;color:#191919;color-scheme:light}
+.studio-site {--studio-bg:#d5d5d5;--studio-panel:#faf9f4;--studio-paper:#fffef8;--studio-ink:#191919;--studio-muted:#494949;--studio-line:#777;--studio-accent:#333;background:#d5d5d5;color:#191919;font-family:Arial,Helvetica,sans-serif;color-scheme:light}
+.studio-site .site-header,.desktop-bar {position:sticky;top:0;z-index:10;background:#fffef8;color:#191919;border-bottom:2px solid #222}
+.desktop-bar nav,.desktop-footer,.desktop-footer nav {display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.desktop-bar nav {width:min(100% - 2rem,76rem);margin:auto;min-height:48px}
+.desktop-bar a,.desktop-footer a {display:inline-flex;align-items:center;min-height:44px}
+.desktop-brand {font-weight:800;margin-right:auto}
+.desktop-home {padding:clamp(1rem,4vw,4rem) 1rem 5rem}
+.desktop-intro,.desktop-projects {width:min(100%,76rem);margin:0 auto;background:#fffef8;border:2px solid #222;border-radius:9px 9px 3px 3px;box-shadow:3px 4px 0 #777}
+.window-title {display:flex;align-items:center;gap:1rem;height:42px;padding:0 12px;border-bottom:2px solid #222;background:repeating-linear-gradient(0deg,#fffef8 0 3px,#777 3px 4px)}
+.window-title strong {background:#fffef8;padding:0 .7rem;margin:auto;font-size:14px}
+.window-close,.window-zoom {width:17px;height:17px;border:2px solid #222;background:#fffef8}
+.window-zoom {box-shadow:inset 0 0 0 3px #fffef8,inset 0 0 0 5px #222}
+.intro-body {display:grid;grid-template-columns: .85fr 1.15fr;gap:clamp(2rem,5vw,6rem);align-items:center;padding:clamp(1.5rem,5vw,5rem)}
+.intro-body figure {margin:0}
+.intro-body img {width:100%;aspect-ratio:4/3;object-fit:cover;object-position:72% center;filter:grayscale(1);border:1px solid #222}
+.intro-body figcaption,.desktop-label {font:12px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:#444}
+.desktop-label {text-transform:uppercase}
+.studio-site .intro-body h1,.studio-site .reading-room h2,.studio-site .project-document h3 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1.04}
+.intro-body h1 {font-size:clamp(3rem,6.5vw,6.5rem);margin:1rem 0}
+.intro-lead {font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.65;max-width:42ch}
+.desktop-button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.1rem;border:2px solid #222;border-radius:7px;background:#fffef8;box-shadow:2px 2px 0 #777;margin:.7rem .6rem .2rem 0;color:#191919;font-size:15px;font-weight:600}
+.desktop-button:hover {background:#222;color:#fff}
+.reading-room {max-width:720px;margin:clamp(3rem,7vw,7rem) auto;background:#fffef8;padding:clamp(1.5rem,4vw,4rem);border:1px solid #555}
+.reading-room h2 {font-size:clamp(2.5rem,5vw,4rem);margin:.7rem 0 1.5rem}
+.reading-room p:not(.desktop-label),.project-document p:not(.desktop-label) {font:clamp(1.05rem,1.5vw,1.22rem)/1.8 Georgia,serif;margin:0 0 1.3rem;color:#252525}
+.desktop-projects {padding-bottom:2rem}
+.project-document {padding:clamp(1.5rem,5vw,5rem);border-bottom:1px solid #777;max-width:850px;margin:auto}
+.project-document h3 {font-size:clamp(2.5rem,5vw,4.5rem);margin:.5rem 0 1.4rem}
+.desktop-projects>.desktop-button {margin:2rem}
+.desktop-footer {background:#fffef8;border-top:2px solid #222;justify-content:space-between;padding:1rem max(1rem,calc((100vw - 76rem)/2))}
+.studio-site :focus-visible {outline:3px solid #165fc4;outline-offset:3px}
+@media(max-width:700px) {
+ .intro-body {grid-template-columns:1fr;gap:1.4rem}
+ .intro-body figure {max-width:340px}
+ .desktop-bar nav {gap:.75rem}
+ .desktop-contact {margin-left:0}
+}
+.studio-site .studio-route :is(main,article,section,aside,header,footer,figure) {border-color:#888}
+.studio-site .studio-route :is([class*="bg-[#10100f]"],[class*="bg-[#201a13]"],[class*="bg-[#050505]"],[class*="bg-[#0B0B0C]"]) {background:#fffef8}
+.studio-site .studio-route :is([class*="text-[#d5cdbf]"],[class*="text-[#c9c1b2]"],[class*="text-[#f3efe6]"],[class*="text-[#e7decd]"]) {color:#282828}
+.studio-site .studio-route :is([class*="text-[#dfbd79]"]) {color:#394b78}
+.studio-site .studio-route :is([class*="bg-[#dfbd79]"]) {background:#dce3f4;color:#191919}
+.studio-site .studio-route :is(h1,h2,h3) {font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+.studio-site .studio-route .desktop-home h1 {font-size:clamp(3rem,6.5vw,6.5rem)}
+.studio-site .desktop-home .desktop-projects h3 {font:400 clamp(2.5rem,5vw,4.5rem)/1.04 Georgia,serif}
+.studio-site .desktop-home .reading-room h2 {font:400 clamp(2.5rem,5vw,4rem)/1.04 Georgia,serif}
+.studio-site .desktop-home :is(.reading-room,.desktop-projects) {scroll-margin-top:65px}
