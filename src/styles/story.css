@@ -1,22 +1,11 @@
 .personal-story h2 {font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.05em;max-width:18ch;margin:1rem 0 2rem}
 .story-text {max-width:68ch;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.75;color:var(--studio-muted,#c8c8c8)}
 .story-text p {margin:0 0 1.3em}
-.project-story {padding:2rem 0;border-top:1px solid #8885}
-.project-story h3 {font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:0 0 1rem}
-
-/* Keep the main story readable and let visitors open the detail they want. */
-.story-disclosure,.note-disclosure {border-top:1px solid var(--studio-line,#8886)}
-.story-disclosure summary,.note-disclosure summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;color:var(--studio-ink,inherit)}
-.story-disclosure summary::-webkit-details-marker,.note-disclosure summary::-webkit-details-marker {display:none}
-.story-disclosure summary {font-size:1rem;font-weight:600;padding:1rem 0;max-width:68ch}
-.disclosure-icon {display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid #8887;border-radius:50%;font-size:1.25rem;font-weight:400;transition:transform .2s ease}
-details[open] > summary .disclosure-icon {transform:rotate(45deg)}
-.disclosure-body {padding:1rem 0 .5rem}
-.notes-intro {margin:-1rem 0 2rem;color:var(--studio-muted,inherit)}
-.note-disclosure summary {padding:1.4rem 0}
-.note-disclosure summary .studio-kicker {display:block;margin-bottom:.4rem}
-.note-disclosure summary strong {display:block;font-size:clamp(1.7rem,3.4vw,3rem);font-weight:600;letter-spacing:-.045em}
-.note-disclosure .disclosure-body {max-width:68ch;padding-bottom:2rem}
-.note-disclosure .disclosure-body h3 {font-size:1rem;letter-spacing:0;margin:1.5rem 0 .4rem}
-summary:focus-visible {outline:2px solid currentColor;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.disclosure-icon{transition:none}}
+.story-chapters {max-width:68ch}
+.story-chapters p {margin:0 0 1.3em}
+.notes-intro {margin:0 0 2.5rem;color:var(--studio-muted,inherit)}
+.project-chapter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,6vw,6rem);padding:clamp(2rem,5vw,5rem) 0;border-top:1px solid #8885}
+.chapter-heading h3 {font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.1;letter-spacing:-.045em;margin:.5rem 0 1rem}
+.chapter-prose h4 {font-size:1rem;font-weight:600;letter-spacing:0;margin:1.4rem 0 .4rem;color:inherit}
+.chapter-prose p:last-child {margin-bottom:0}
+@media(max-width:740px){.project-chapter{grid-template-columns:1fr;gap:1rem}}
