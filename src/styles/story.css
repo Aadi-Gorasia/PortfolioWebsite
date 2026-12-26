@@ -12,3 +12,14 @@
 .workflow-step {padding:1rem 0;border-bottom:1px solid #8885}
 .workflow-step h3 {font-size:1.15rem;margin:0 0 .4rem;letter-spacing:-.02em}
 .workflow-step p {margin:0;line-height:1.6}
+
+.project-diagram {margin:1.5rem 0;width:100%;max-width:320px;color:var(--studio-accent)}
+.project-diagram svg {display:block;width:100%;height:auto;border:1px solid var(--studio-line);background:var(--studio-panel);border-radius:8px}
+.project-diagram figcaption {font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--studio-muted);margin-top:.5rem}
+.friend-letter {display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(2rem,6vw,7rem);border-top:1px solid var(--studio-line);border-bottom:1px solid var(--studio-line)}
+.friend-letter h2 {font-size:clamp(2.5rem,5vw,5rem);line-height:1;letter-spacing:-.06em;margin:.8rem 0}
+.friend-letter figure {margin:0;background:var(--studio-panel);padding:clamp(1.5rem,4vw,4rem);border:1px solid var(--studio-line);border-radius:12px;position:relative}
+.letter-mark {display:block;font:5rem/.8 Georgia,serif;color:var(--studio-accent);margin-bottom:.7rem}
+.friend-letter blockquote {margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.55;letter-spacing:-.025em}
+.friend-letter figcaption {margin-top:1.7rem;color:var(--studio-accent);font-size:1rem}
+@media(max-width:740px){.friend-letter{grid-template-columns:1fr;gap:1rem}.project-diagram{max-width:280px}}

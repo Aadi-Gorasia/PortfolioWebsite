@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 import "./styles/story.css";
+import ProjectDiagram from "./components/ProjectDiagram";
 
 const BlogListing = lazy(() => import("./pages/BlogListing"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -153,6 +154,7 @@ function HomePage() {
             <header className="chapter-heading">
               <p className="studio-kicker">{project.category} · {project.status}</p>
               <h3>{project.title}</h3>
+              <ProjectDiagram slug={project.slug} />
               <Link className="studio-link" to={`/projects/${project.slug}`}>Full case study ↗</Link>
             </header>
             <div className="story-text chapter-prose">
@@ -179,6 +181,17 @@ function HomePage() {
             <div className="workflow-step"><h3>Review the work</h3><p>Separate handwriting observation, solving, and verification. Uncertain work stays ungraded.</p></div>
           </div>
         </div>
+      </section>
+      <section className="site-wrap studio-section friend-letter" aria-labelledby="friend-heading">
+        <div className="letter-heading">
+          <p className="studio-kicker">Personal note</p>
+          <h2 id="friend-heading">A friend’s perspective</h2>
+        </div>
+        <figure>
+          <span className="letter-mark" aria-hidden="true">“</span>
+          <blockquote><p>Aadi is incredibly calm and patient. He’s a phenomenal listener and gives amazing advice. He’s one of the smartest people I’ve ever met, and he can make even the most boring thing interesting. He’s fun, kind, and respectful, and his sarcastic comments make every conversation funny. He’s the kind of person you can talk to about anything, from the silliest things to really deep topics.</p></blockquote>
+          <figcaption>— A friend</figcaption>
+        </figure>
       </section>
       <section id="editorial" data-reveal className="site-wrap studio-section">
         <div className="studio-section-head">
