@@ -30,15 +30,30 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "jee-study-hub",
+    title: "JEE Study Hub",
+    category: "Study automation",
+    status: "Active local workspace",
+    tech: ["Python", "SQLite", "Tesseract", "Ollama", "Tailscale"],
+    description: "A local study workspace that turns Telegram coursework, module PDFs and test notices into source-linked daily practice and review.",
+    challenge: "A useful study plan has to distinguish current homework from backlog, find the right chapter and question in large collections of PDFs, and avoid presenting uncertain OCR or unverified answers as facts.",
+    solution: "The hub indexes subject libraries and scanned pages, prioritises upcoming tests and recent homework, and publishes daily packets with source manifests. A private dashboard supports scheduling, submissions, self-marked review and reports. A local assistant can run the existing workflows with approval for changes such as replacing a packet.",
+    takeaway: "I archived JEEPrepAgent when the workflow grew beyond packet generation. Study Hub brings indexing, verification, delivery and review together. OCR and chapter matching still need checks, and the planner refuses publication when it cannot find enough qualifying questions.",
+    links: [
+      { label: "Study Hub source", href: "https://github.com/Aadi-Gorasia/JEEStudyHub" },
+      { label: "Archived JEEPrepAgent", href: "https://github.com/Aadi-Gorasia/JEEPrepAgent" }
+    ],
+  },
+  {
     slug: "jee-prep-agent",
     title: "JEEPrepAgent",
     category: "Study automation",
-    status: "Local prototype",
+    status: "Archived",
     tech: ["Python", "Ollama", "macOS"],
     description: "I wanted one PDF to open each morning instead of piecing together assignments, test notices, and textbook pages by hand.",
     challenge: "The system has to tell scheduled work apart from backlog, find the corresponding pages, and recognize when a worksheet is too ambiguous to grade with confidence.",
     solution: "The workflow combines coursework and exam notices, assembles a practice packet, and uses Ollama on my Mac for planning and review. In one documented pilot it built a chemistry packet and withheld a grading verdict when it could not locate the exact question boundaries.",
-    takeaway: "The first useful output was a printable packet. The review step needs stronger evidence before it can grade unfamiliar worksheets.",
+    takeaway: "I archived this earlier packet workflow after moving to JEE Study Hub, which brings source indexing, verification, submission tracking and reporting into one workspace.",
     links: [{ label: "Source and workflow notes", href: "https://github.com/Aadi-Gorasia/JEEPrepAgent" }],
   },
   {
