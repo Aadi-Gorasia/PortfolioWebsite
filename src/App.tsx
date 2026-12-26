@@ -12,7 +12,7 @@ const Now = lazy(() => import("./pages/Now"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
 const Contact = lazy(() => import("./components/Contact"));
 
-const featured = ["jee-prep-agent", "sox", "aerodeck", "shield-elasticity"].flatMap(
+const featured = ["jee-study-hub", "sox", "aerodeck", "shield-elasticity"].flatMap(
   (slug) => PROJECTS.filter((project) => project.slug === slug),
 );
 
@@ -139,7 +139,7 @@ function HomePage() {
           <p>I’m Aadi Gorasia, a student in Pune, India. My interests sit between computer science, mechanical engineering, mathematics and literature. I like projects that begin with a practical question and give me a reason to learn something I could not do before.</p>
           <p>I started programming during lockdown. The pleasure of making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. Over time, my projects grew from individual experiments into systems with different parts that had to work together.</p>
           <p>At school, I played a version of Ultimate Tic-Tac-Toe with friends. I wanted to bring it online so two people could play in real time and examine the decisions behind each move. SOX took me into networking, game state and search algorithms. It also made me think about what happens when a player disconnects halfway through a match.</p>
-          <p>My study routine raised another question. Why should I spend time searching messages and textbook files before I can start practising? I built JEEPrepAgent to bring coursework and test notices together and assemble a practice packet. The project has taught me how important it is for a system to recognise when it cannot confidently interpret a page.</p>
+          <p>My study routine raised another question. Why should I spend time searching messages and textbook files before I can start practising? I first built JEEPrepAgent to assemble practice packets. As the workflow grew to include source indexing, verification, submissions and reporting, I archived that prototype and moved the work into JEE Study Hub. The hub makes uncertainty visible when a page cannot be interpreted confidently.</p>
           <p>In AERODECK, I explored a quadcopter assembly in Fusion. Studying the movement of the landing gear and battery made the relationship between geometry and mechanical constraints tangible. I also write poetry, which gives me room to pay attention to small details and the ways people interpret an experience.</p>
         </div>
       </section>
@@ -159,9 +159,9 @@ function HomePage() {
         <div className="studio-feature">
           <div>
             <p className="studio-kicker">Local study automation</p>
-            <h2>Inside<br />JEEPrepAgent</h2>
+            <h2>Inside<br />JEE Study Hub</h2>
             <p>From scattered coursework to one practice PDF. A real run produced 60 questions across three subjects in 16 pages.</p>
-            <Link className="studio-link" to="/projects/jee-prep-agent">Read the workflow <span aria-hidden="true">↗</span></Link>
+            <Link className="studio-link" to="/projects/jee-study-hub">Read the workflow <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="studio-steps">
             <details><summary>Collect coursework</summary><p>Bring assignments, timetable entries, and textbook sources into a local index.</p></details>
