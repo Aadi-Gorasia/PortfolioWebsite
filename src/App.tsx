@@ -162,6 +162,7 @@ function HomePage() {
               {project.takeaway && <><h4>What I learned</h4><p>{project.takeaway}</p></>}
             </div>
           </article>)}
+        </div>
       </section>
       <section id="work" data-reveal className="site-wrap studio-section">
         <div className="studio-feature">
@@ -172,10 +173,10 @@ function HomePage() {
             <Link className="studio-link" to="/projects/jee-study-hub">Read the workflow <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="studio-steps">
-            <details><summary>Collect coursework</summary><p>Bring assignments, timetable entries, and textbook sources into a local index.</p></details>
-            <details><summary>Plan the session</summary><p>Rank work around classes, test topics, and available study time.</p></details>
-            <details><summary>Build the packet</summary><p>Check question regions and source matches before producing an iPad-ready PDF.</p></details>
-            <details><summary>Review the work</summary><p>Separate handwriting observation, solving, and verification. Uncertain work stays ungraded.</p></details>
+            <div className="workflow-step"><h3>Collect coursework</h3><p>Bring assignments, timetable entries, and textbook sources into a local index.</p></div>
+            <div className="workflow-step"><h3>Plan the session</h3><p>Rank work around classes, test topics, and available study time.</p></div>
+            <div className="workflow-step"><h3>Build the packet</h3><p>Check question regions and source matches before producing an iPad-ready PDF.</p></div>
+            <div className="workflow-step"><h3>Review the work</h3><p>Separate handwriting observation, solving, and verification. Uncertain work stays ungraded.</p></div>
           </div>
         </div>
       </section>

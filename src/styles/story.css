@@ -9,3 +9,6 @@
 .chapter-prose h4 {font-size:1rem;font-weight:600;letter-spacing:0;margin:1.4rem 0 .4rem;color:inherit}
 .chapter-prose p:last-child {margin-bottom:0}
 @media(max-width:740px){.project-chapter{grid-template-columns:1fr;gap:1rem}}
+.workflow-step {padding:1rem 0;border-bottom:1px solid #8885}
+.workflow-step h3 {font-size:1.15rem;margin:0 0 .4rem;letter-spacing:-.02em}
+.workflow-step p {margin:0;line-height:1.6}
