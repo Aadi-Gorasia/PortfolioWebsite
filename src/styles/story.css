@@ -150,3 +150,91 @@
     }
   }
 }
+
+/* Handheld edition */
+.portrait-instrument,.mobile-project-art {display:none}
+@media (max-width:740px) {
+  .studio-site .studio-hero {gap:1.8rem;padding-top:2.8rem}
+  .studio-site .studio-hero h1 {font-size:clamp(4.5rem,25vw,10rem);line-height:.82}
+  .studio-site .studio-hero .hero-line:nth-child(2) {padding-left:.08em}
+  .studio-site .studio-portrait {
+    aspect-ratio: .94;
+    border-radius: 2px 34px 2px 2px;
+    isolation:isolate;
+    background:#242321;
+  }
+  .studio-site .studio-portrait img {width:100%;height:100%;object-fit:cover;object-position:73% 45%}
+  .portrait-instrument {
+    display:block;position:absolute;left:-24%;bottom:-12%;width:80%;
+    color:var(--studio-accent);opacity:.72;pointer-events:none;
+  }
+  .portrait-coordinate {z-index:2;bottom:12px;left:12px}
+  .portrait-reticle {z-index:2}
+  .studio-site .studio-project-list {
+    display:flex;gap:.55rem;overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:thin;scrollbar-color:var(--studio-line) transparent;
+    padding:0 0 .6rem;max-width:100%;
+  }
+  .studio-site .studio-project-list button {
+    flex:0 0 auto;display:flex;align-items:center;gap:.55rem;
+    min-height:44px;padding:.55rem .8rem;scroll-snap-align:start;
+    border:1px solid var(--studio-line);border-radius:2px;
+    white-space:nowrap;font-size:.9rem;
+  }
+  .studio-site .studio-project-list button[aria-pressed="true"] {
+    color:var(--studio-bg);background:var(--studio-accent);border-color:var(--studio-accent);
+  }
+  .studio-site .mobile-project-art {display:block;overflow:hidden}
+  .studio-site .mobile-project-art .project-diagram {width:100%;margin:0 0 1.1rem;max-width:none}
+  .studio-site .mobile-project-art .project-diagram svg {border-radius:2px 16px 2px 2px}
+  .studio-site .mobile-project-art figcaption {display:none}
+  .studio-site .studio-project-panel {min-width:0}
+  .studio-site .studio-project-panel h3 {
+    font-family:var(--mobile-display);font-weight:400;
+    font-size:clamp(2rem,9vw,3.5rem);letter-spacing:-.055em;line-height:1.05;
+  }
+  .studio-site .chapter-heading .project-diagram {width:100%;max-width:none}
+  .studio-site .chapter-heading .project-diagram svg {border-radius:2px 24px 2px 2px}
+  .studio-site .project-chapter {padding-block:2.5rem}
+  .studio-site .chapter-prose h4 {
+    font-family:var(--mobile-label);font-size:.74rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--studio-accent);margin-top:1.7rem;
+  }
+  .studio-site .friend-letter figure {overflow:hidden}
+  .studio-site .friend-letter figure::after {
+    content:"";position:absolute;right:0;top:0;width:28px;height:28px;
+    background:linear-gradient(45deg,var(--studio-line) 49%,var(--studio-bg) 50%);
+    pointer-events:none;
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:740px) {
+  .instrument-orbit {transform-origin:180px 180px;animation:instrument-turn 22s linear infinite}
+  @keyframes instrument-turn {to {transform:rotate(360deg)}}
+  .studio-site .studio-project-panel {animation:project-page-in .38s cubic-bezier(.2,.75,.2,1) both}
+  @keyframes project-page-in {
+    from {opacity:.5;transform:translateY(12px) rotate(.35deg)}
+    to {opacity:1;transform:translateY(0) rotate(0)}
+  }
+  @supports (animation-timeline:view()) {
+    .studio-site .portrait-instrument {
+      animation:instrument-travel linear both;
+      animation-timeline:view();animation-range:entry 0% exit 100%;
+    }
+    @keyframes instrument-travel {
+      from {transform:translate(-12%,12%) rotate(-35deg) scale(.85)}
+      to {transform:translate(20%,-20%) rotate(40deg) scale(1.15)}
+    }
+    .studio-site .workflow-step {
+      animation:step-arrive linear both;
+      animation-timeline:view();animation-range:entry 0% entry 65%;
+    }
+    @keyframes step-arrive {
+      from {transform:translateX(18px);opacity:.55}
+      to {transform:translateX(0);opacity:1}
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .studio-site .portrait-instrument,.studio-site .instrument-orbit,
+  .studio-site .studio-project-panel,.studio-site .workflow-step {animation:none!important}
+}

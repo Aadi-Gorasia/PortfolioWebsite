@@ -73,6 +73,7 @@ function SelectedWork() {
           ))}
         </div>
         <article className="studio-project-panel" key={project.slug}>
+          <div className="mobile-project-art" aria-hidden="true"><ProjectDiagram slug={project.slug} /></div>
           <div className="studio-preview-controls">
             <span className="studio-kicker">{project.category}</span>
             <div>
@@ -131,6 +132,12 @@ function HomePage() {
         </div>
         <figure className="studio-portrait">
           <img src="/aboutPhoto.jpeg" alt="Aadi Gorasia" fetchPriority="high" decoding="async" />
+          <svg className="portrait-instrument" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+            <circle cx="180" cy="180" r="133" stroke="currentColor" strokeWidth=".7" />
+            <circle cx="180" cy="180" r="145" stroke="currentColor" strokeWidth="1.5" strokeDasharray="1 7" />
+            <ellipse cx="180" cy="180" rx="165" ry="73" transform="rotate(-32 180 180)" stroke="currentColor" strokeWidth="1" />
+            <g className="instrument-orbit"><circle cx="313" cy="180" r="3" fill="currentColor"/><path d="M180 27v12M180 321v12M27 180h12M321 180h12" stroke="currentColor"/></g>
+          </svg>
           <span className="portrait-coordinate" aria-hidden="true">PUNE · 18° N</span>
           <span className="portrait-reticle" aria-hidden="true"/>
         </figure>
