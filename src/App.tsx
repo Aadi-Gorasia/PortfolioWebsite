@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
+import "./styles/story.css";
 
 const BlogListing = lazy(() => import("./pages/BlogListing"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -131,7 +132,29 @@ function HomePage() {
           <img src="/aboutPhoto.jpeg" alt="Aadi Gorasia" fetchPriority="high" decoding="async" />
         </figure>
       </section>
+      <section id="story" data-reveal className="site-wrap studio-section personal-story">
+        <p className="studio-kicker">My story</p>
+        <h2>From a question to a working system.</h2>
+        <div className="story-text">
+          <p>I’m Aadi Gorasia, a student in Pune, India. My interests sit between computer science, mechanical engineering, mathematics and literature. I like projects that begin with a practical question and give me a reason to learn something I could not do before.</p>
+          <p>I started programming during lockdown. The pleasure of making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. Over time, my projects grew from individual experiments into systems with different parts that had to work together.</p>
+          <p>At school, I played a version of Ultimate Tic-Tac-Toe with friends. I wanted to bring it online so two people could play in real time and examine the decisions behind each move. SOX took me into networking, game state and search algorithms. It also made me think about what happens when a player disconnects halfway through a match.</p>
+          <p>My study routine raised another question. Why should I spend time searching messages and textbook files before I can start practising? I built JEEPrepAgent to bring coursework and test notices together and assemble a practice packet. The project has taught me how important it is for a system to recognise when it cannot confidently interpret a page.</p>
+          <p>In AERODECK, I explored a quadcopter assembly in Fusion. Studying the movement of the landing gear and battery made the relationship between geometry and mechanical constraints tangible. I also write poetry, which gives me room to pay attention to small details and the ways people interpret an experience.</p>
+        </div>
+      </section>
       <SelectedWork />
+      <section className="site-wrap studio-section personal-story" data-reveal>
+        <p className="studio-kicker">Project notes</p>
+        <h2>Inside the work</h2>
+        {featured.map(project => <article className="story-text project-story" key={project.slug}>
+          <p className="studio-kicker">{project.category} · {project.status}</p>
+          <h3>{project.title}</h3>
+          <p>{project.description}</p><p>{project.challenge}</p><p>{project.solution}</p>
+          {project.takeaway && <p>{project.takeaway}</p>}
+          <Link className="studio-link" to={`/projects/${project.slug}`}>Read the case study ↗</Link>
+        </article>)}
+      </section>
       <section id="work" data-reveal className="site-wrap studio-section">
         <div className="studio-feature">
           <div>

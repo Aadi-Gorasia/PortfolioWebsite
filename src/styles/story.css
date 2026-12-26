@@ -1,0 +1,5 @@
+.personal-story h2 {font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.05em;max-width:18ch;margin:1rem 0 2rem}
+.story-text {max-width:68ch;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.75;color:var(--studio-muted,#c8c8c8)}
+.story-text p {margin:0 0 1.3em}
+.project-story {padding:2rem 0;border-top:1px solid #8885}
+.project-story h3 {font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:0 0 1rem}
