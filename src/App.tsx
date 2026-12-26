@@ -131,6 +131,8 @@ function HomePage() {
         </div>
         <figure className="studio-portrait">
           <img src="/aboutPhoto.jpeg" alt="Aadi Gorasia" fetchPriority="high" decoding="async" />
+          <span className="portrait-coordinate" aria-hidden="true">PUNE · 18° N</span>
+          <span className="portrait-reticle" aria-hidden="true"/>
         </figure>
       </section>
       <section id="story" data-reveal className="site-wrap studio-section personal-story">
