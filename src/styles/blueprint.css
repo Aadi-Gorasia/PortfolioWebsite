@@ -1,0 +1,132 @@
+.view-switch {
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  min-height:40px;padding:.35rem .75rem;border:1px solid var(--studio-line);
+  border-radius:3px;color:var(--studio-ink);font-size:.8rem;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.view-switch svg {width:17px;height:17px}
+.view-switch:hover,.view-switch[aria-pressed="true"] {border-color:var(--studio-accent);color:var(--studio-accent)}
+.blueprint-selected {--studio-accent:#a9dfff}
+.blueprint-selected .site-header,.blueprint-selected .site-footer {background:#102c4a}
+.studio-route > .blueprint-canvas {
+  --bp-blue:#123e69;--bp-ink:#123858;--bp-line:#9cb9cb;--bp-paper:#f5faff;
+  --bp-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  position:relative;isolation:isolate;overflow:clip;padding:0!important;color:#eff8ff;
+  background-color:var(--bp-blue);
+  background-image:
+    linear-gradient(#9dd8ff20 1px,transparent 1px),
+    linear-gradient(90deg,#9dd8ff20 1px,transparent 1px),
+    linear-gradient(#9dd8ff12 1px,transparent 1px),
+    linear-gradient(90deg,#9dd8ff12 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;
+}
+.blueprint-intro {
+  width:min(100% - 3rem,78rem);margin:auto;min-height:65svh;
+  display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:3rem 0;
+}
+.blueprint-meta,.blueprint-toolbar,.blueprint-end,.sheet-topline,.sheet-status,.sheet-peel,.sheet-link {
+  font-family:var(--bp-mono);font-size:.72rem;letter-spacing:.08em;
+}
+.blueprint-meta,.blueprint-end,.sheet-topline {display:flex;justify-content:space-between;gap:1rem}
+.blueprint-meta {text-transform:uppercase;color:#b5d9f2}
+.blueprint-intro h1 {
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:clamp(4.2rem,13vw,13rem);line-height:.9;letter-spacing:-.085em;margin:1.2rem 0 0;
+}
+.blueprint-intro h1 em {font-weight:400}
+.blueprint-intro h1 span {color:#92d5ff}
+.blueprint-intro > p {font-size:clamp(1.1rem,2.5vw,1.8rem);max-width:34ch;color:#d2e9fa}
+.blueprint-intro .blueprint-meta:last-child {margin-top:1.5rem;border-top:1px solid #a9dfff60;padding-top:.8rem}
+.blueprint-toolbar {
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:.75rem;padding:.5rem max(1.5rem,calc((100% - 78rem)/2));
+  background:#102f50f5;border-block:1px solid #9ed5fa55;color:#d2e9fa;
+}
+.blueprint-toolbar > button,.blueprint-end button {
+  min-height:42px;border:1px solid #9ed5fa70;padding:.45rem .75rem;color:#fff;
+}
+.blueprint-index {
+  position:absolute;top:100%;left:max(1.5rem,calc((100% - 78rem)/2));width:min(24rem,calc(100% - 3rem));
+  max-height:60vh;overflow:auto;background:#f5faff;color:#123858;box-shadow:0 12px 32px #071a3090;
+  border:1px solid #9cb9cb;
+}
+.blueprint-index button {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;
+  min-height:44px;text-align:left;padding:.65rem .9rem;border-bottom:1px solid #c9dce8;
+}
+.blueprint-index button[aria-current],.blueprint-index button:hover {background:#dceefa}
+.blueprint-route {
+  width:min(100% - 3rem,78rem);margin:0 auto;position:relative;
+  display:flex;flex-direction:column;gap:clamp(2rem,5vw,5rem);padding:3rem 0 4rem;
+}
+.blueprint-route::before {
+  content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed #a6d8fa99;
+}
+.blueprint-sheet {
+  position:relative;width:44%;padding:clamp(1.25rem,3vw,2.5rem);
+  background:var(--bp-paper);color:var(--bp-ink);
+  border:1px solid #b7d9ef;border-radius:2px 18px 2px 2px;
+  box-shadow:5px 6px 0 #092b4c66;
+  scroll-margin-top:5rem;align-self:flex-start;
+}
+.blueprint-sheet:nth-child(even) {align-self:flex-end}
+.blueprint-sheet::before {
+  content:"";position:absolute;top:2rem;left:100%;width:13.65%;border-top:1px solid #a9dfff;
+}
+.blueprint-sheet:nth-child(even)::before {left:auto;right:100%}
+.sheet-pin {
+  position:absolute;top:calc(2rem - 4px);left:calc(113.65% - 4px);width:8px;height:8px;
+  background:#b9e4ff;border:1px solid #123e69;border-radius:50%;
+}
+.blueprint-sheet:nth-child(even) .sheet-pin {left:auto;right:calc(113.65% - 4px)}
+.sheet-topline {color:#416885;text-transform:uppercase;border-bottom:1px solid #b8cddd;padding-bottom:.7rem}
+.blueprint-sheet h2 {
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em;
+  font-size:clamp(2rem,4vw,4.4rem);line-height:1.02;margin:1rem 0;
+}
+.sheet-body {perspective:700px}
+.sheet-body p,.sheet-body blockquote {font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;margin:0 0 .9rem}
+.sheet-body h3 {font:600 .76rem/1.4 var(--bp-mono);text-transform:uppercase;letter-spacing:.07em;margin:1.3rem 0 .35rem;color:#315d7b}
+.sheet-body blockquote {font-family:Georgia,serif;font-size:1.35rem}
+.sheet-status {color:#416885!important;font-size:.7rem!important;line-height:1.6!important}
+.sheet-peel {
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  width:100%;min-height:44px;margin-top:.6rem;border-top:1px solid #b8cddd;color:#123858;text-align:left;
+}
+.peel-corner {display:grid;place-items:center;width:30px;height:30px;border:1px solid #9cb9cb;transition:transform .2s}
+.sheet-peel:hover .peel-corner {transform:translateY(-3px)}
+.sheet-link {display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#185781;padding:.4rem 0}
+.sheet-diagram .project-diagram {width:100%;max-width:none;margin:0 0 1rem;color:#316b96}
+.sheet-diagram .project-diagram svg {background:#e4f1fa;border-color:#b8cddd;border-radius:2px}
+.sheet-diagram figcaption {color:#416885}
+.blueprint-end {width:min(100% - 3rem,78rem);margin:auto;align-items:center;padding:1rem 0 3rem;border-top:1px solid #a9dfff60}
+.blueprint-ready .blueprint-sheet:not(.sheet-seen):not(:focus-within) {opacity:.35}
+.blueprint-ready .sheet-seen {animation:sheet-from-below .65s cubic-bezier(.2,.75,.2,1) both}
+.blueprint-ready .sheet-seen[data-enter="up"] {animation-name:sheet-from-above}
+@keyframes sheet-from-below {from{opacity:.35;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheet-from-above {from{opacity:.35;transform:translateY(-32px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:740px) {
+  .studio-site .site-nav {gap:.25rem .65rem;padding-block:.25rem}
+  .studio-site .site-nav-links {gap:.6rem}
+  .view-switch {padding:.25rem .45rem;min-height:36px;font-size:.72rem}
+  .view-switch svg {width:14px;height:14px}
+  .blueprint-intro {width:calc(100% - 2.5rem);min-height:54svh}
+  .blueprint-intro h1 {font-size:clamp(3.5rem,15vw,7rem)}
+  .blueprint-meta {font-size:.62rem;letter-spacing:.03em}
+  .blueprint-toolbar {padding-inline:1.25rem;font-size:.62rem}
+  .blueprint-route {width:calc(100% - 2.5rem);padding:2rem 0;gap:2rem}
+  .blueprint-route::before {left:8px}
+  .blueprint-sheet,.blueprint-sheet:nth-child(even) {width:calc(100% - 22px);align-self:flex-end;padding:1.1rem}
+  .blueprint-sheet::before,.blueprint-sheet:nth-child(even)::before {left:auto;right:100%;width:15px}
+  .sheet-pin,.blueprint-sheet:nth-child(even) .sheet-pin {left:auto;right:calc(100% + 11px)}
+  .sheet-topline {font-size:.62rem}
+  .blueprint-end {width:calc(100% - 2.5rem)}
+}
+@media(max-width:390px) {
+  .studio-site .site-nav-links {gap:.45rem}
+  .studio-site .site-nav-links a {font-size:.73rem}
+  .view-switch svg {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .blueprint-ready .blueprint-sheet {opacity:1!important;animation:none!important}
+}

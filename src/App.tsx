@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { PROJECTS } from "./lib/project-data";
 import "./styles/story.css";
 import ProjectDiagram from "./components/ProjectDiagram";
+import BlueprintHome from "./components/BlueprintHome";
+import "./styles/blueprint.css";
 
 const BlogListing = lazy(() => import("./pages/BlogListing"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -17,7 +19,7 @@ const featured = ["jee-study-hub", "sox", "aerodeck", "shield-elasticity"].flatM
   (slug) => PROJECTS.filter((project) => project.slug === slug),
 );
 
-function SiteHeader() {
+function SiteHeader({ blueprint, onSwitch }: { blueprint: boolean; onSwitch: () => void }) {
   const { pathname } = useLocation();
   const inSection = (path: string) => pathname === path || pathname.startsWith(path + "/");
 
@@ -30,6 +32,10 @@ function SiteHeader() {
           <NavLink to="/blog" className={inSection("/blog") ? "current" : ""}>Writing</NavLink>
           <NavLink to="/now" className={inSection("/now") ? "current" : ""}>Now</NavLink>
         </div>
+        <button className="view-switch" type="button" aria-pressed={blueprint} onClick={onSwitch}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM3 8h14M8 8v8" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
+          {blueprint ? "Classic" : "Blueprint"}
+        </button>
       </nav>
     </header>
   );
@@ -227,16 +233,27 @@ function RouteScroll() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [blueprint, setBlueprint] = useState(() => {
+    try { return localStorage.getItem("portfolio-view") === "blueprint"; } catch { return false; }
+  });
+  const switchView = () => {
+    const next = !blueprint;
+    setBlueprint(next);
+    try { localStorage.setItem("portfolio-view", next ? "blueprint" : "classic"); } catch { /* Storage may be unavailable. */ }
+    if (pathname !== "/") navigate("/");
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  };
 
   return (
-    <div className="studio-site">
+    <div className={blueprint ? "studio-site blueprint-selected" : "studio-site"}>
       <RouteScroll />
-      <SiteHeader />
+      <SiteHeader blueprint={blueprint} onSwitch={switchView} />
       <div className="studio-scroll-progress" aria-hidden="true" />
       <div className="studio-route" key={pathname}>
         <Suspense fallback={<div className="studio-loading" role="status">Loading…</div>}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={blueprint ? <BlueprintHome /> : <HomePage />} />
             <Route path="/blog" element={<BlogListing />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/projects" element={<Projects />} />
