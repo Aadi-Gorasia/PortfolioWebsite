@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
+
 import { PROJECTS, type Project } from "../lib/project-data";
 import ProjectDiagram from "./ProjectDiagram";
 
@@ -9,7 +9,6 @@ const projects = [...PROJECTS].sort((a, b) => {
   const rank = (p: Project) => first.includes(p.slug) ? first.indexOf(p.slug) : first.length + PROJECTS.indexOf(p);
   return rank(a) - rank(b);
 });
-const number = (n: number) => String(n).padStart(2, "0");
 
 const sketches: Record<string, ReactNode> = {
   "jee-prep-agent": <><path d="M70 45h70v100H70zM86 61h38m-38 12h38m-38 12h26M140 95h40l18 18h40"/><path d="M211 75h42v65h-42zM218 88h28m-28 10h28m-28 10h20"/></>,
@@ -33,286 +32,265 @@ function BlueprintSketch({ slug }: { slug: string }) {
 }
 
 
-const WORLD = { width: 3300, height: 2300 };
-const positions: Record<string, [number, number]> = {
-  story: [1550, 1000], "jee-study-hub": [2150, 940], sox: [2350, 350],
-  aerodeck: [1530, 350], "jee-prep-agent": [900, 500],
-  "a-star-path-finding": [300, 600], "shield-elasticity": [370, 1190],
-  "gesture-control-car": [150, 1770], standardco: [850, 1660],
-  "school-website": [1530, 1660], "clipboard-for-mac": [2210, 1590],
-  "sox-engine": [2820, 430], jarvisos: [2830, 1190],
-  friend: [910, 1080], writing: [850, 120],
-};
-const HOME: Point = { x:1870, y:1180 };
-type MapItem = {
-  id: string; title: string; category: string; summary: string; index: string;
-  project?: Project; detail?: ReactNode;
-};
-const items: MapItem[] = [
-  { id: "story", title: "Aadi Gorasia", category: "Personal / Story", index: "00",
-    summary: "A student in Pune working across computer science, mechanical engineering, mathematics and literature.",
-    detail: <><p>I started programming during lockdown. Making a computer do something unexpected became a habit of taking ideas apart and building them back into tools.</p><p>At school, Ultimate Tic-Tac-Toe led me into networking and search through SOX. My study routine led to JEEPrepAgent and later JEE Study Hub. In AERODECK, I explored mechanical constraints through a Fusion assembly.</p><p>I also write poetry, paying attention to the small details through which people experience a moment.</p></> },
-  ...projects.map((p, i) => ({ id: p.slug, title: p.title, category: p.category, summary: p.description, index: number(i + 1), project: p })),
-  { id: "friend", title: "A friend’s perspective", category: "Personal / Note", index: "13",
-    summary: "A personal note from someone who knows me.",
-    detail: <><blockquote>“Aadi is incredibly calm and patient. He’s a phenomenal listener and gives amazing advice. He’s one of the smartest people I’ve ever met, and he can make even the most boring thing interesting. He’s fun, kind, and respectful, and his sarcastic comments make every conversation funny. He’s the kind of person you can talk to about anything, from the silliest things to really deep topics.”</blockquote><p>— A friend</p></> },
-  { id: "writing", title: "Build notes and poetry", category: "Writing / Notes", index: "14",
-    summary: "I keep notes on experiments and write poetry alongside my engineering work.",
-    detail: <><p><Link to="/blog/gestureControlCar">A Soldering Attempt ↗</Link></p><p><a href="https://palerecrite.vercel.app/">Pale Recrite ↗</a></p></> },
+
+
+type Entry = { id: string; title: string; category: string; summary: string; project?: Project };
+const entries: Entry[] = [
+  { id:"story", title:"Aadi Gorasia", category:"Personal / Story", summary:"I’m Aadi Gorasia, a student in Pune, India. My interests sit between computer science, mechanical engineering, mathematics and literature. I like projects that begin with a practical question and give me a reason to learn something I could not do before. I started programming during lockdown. Making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. At school, Ultimate Tic-Tac-Toe led me into networking and search through SOX. My study routine led to JEEPrepAgent and later JEE Study Hub. In AERODECK, I explored mechanical constraints through a Fusion assembly. I also write poetry, paying attention to the small details through which people experience a moment." },
+  ...projects.map(p => ({ id:p.slug, title:p.title, category:p.category, summary:p.description, project:p })),
+  { id:"friend", title:"A friend’s perspective", category:"Personal / Note", summary:"Aadi is incredibly calm and patient. He’s a phenomenal listener and gives amazing advice. He’s one of the smartest people I’ve ever met, and he can make even the most boring thing interesting. He’s fun, kind, and respectful, and his sarcastic comments make every conversation funny. He’s the kind of person you can talk to about anything, from the silliest things to really deep topics. — A friend" },
+  { id:"writing", title:"Build notes and poetry", category:"Writing / Notes", summary:"I keep notes on experiments and write poetry alongside my engineering work. A Soldering Attempt documents a hardware experiment with friends. Pale Recrite is a home for poetry." },
 ];
+const glyphs: Record<string,string> = {
+  A:"M3 87 L30 3 L57 87 M13 59 H47",
+  D:"M5 87 V3 H32 L55 23 V67 L32 87 Z",
+  I:"M8 3 H52 M30 3 V87 M8 87 H52",
+  G:"M55 20 L42 3 H18 L5 18 V72 L18 87 H43 L55 75 V48 H32",
+  O:"M18 3 H42 L55 18 V72 L42 87 H18 L5 72 V18 Z",
+  R:"M5 87 V3 H38 L55 18 V36 L38 49 H5 M32 49 L57 87",
+  S:"M55 16 L42 3 H18 L5 16 V34 L18 45 H42 L55 58 V74 L42 87 H18 L5 74",
+};
+const nameLetters = "AADI GORASIA".split("");
+let letterX = 0;
+const letterPaths = nameLetters.map((letter, i) => {
+  const x = letterX;
+  letterX += letter === " " ? 40 : 74;
+  return { letter, x, i };
+});
+const clamp = (n:number, min:number, max:number) => Math.max(min, Math.min(max,n));
+type Point = { x:number; y:number };
 
-const connections: [string, string][] = [
-  ["story","jee-study-hub"], ["story","aerodeck"], ["story","friend"], ["story","school-website"],
-  ["jee-study-hub","sox"], ["sox","sox-engine"], ["jee-study-hub","clipboard-for-mac"],
-  ["aerodeck","jee-prep-agent"], ["jee-prep-agent","a-star-path-finding"],
-  ["friend","shield-elasticity"], ["shield-elasticity","gesture-control-car"],
-  ["gesture-control-car","standardco"], ["friend","writing"], ["jee-study-hub","jarvisos"],
-];
+function DraftName() {
+  return <svg className="draft-name" viewBox={"0 0 " + letterX + " 100"} role="img" aria-label="Aadi Gorasia">
+    {letterPaths.filter(g => glyphs[g.letter]).map(g => <path key={g.i} d={glyphs[g.letter]} transform={"translate(" + g.x + " 4)"} pathLength="1" style={{ animationDelay:(g.i*.085) + "s" }}/>)}
+  </svg>;
+}
 
-// Contour lines are part of the map surface and move with the sheets.
-const terrain = [[370,320,1],[2860,1930,2],[1760,2160,3],[3220,810,4],[90,1060,5]].flatMap(([cx,cy,seed]) =>
-  Array.from({ length:12 }, (_, ring) => {
-    const radius = 55 + ring*27;
-    const points = Array.from({ length:97 }, (_, i) => {
-      const a = i/96 * Math.PI*2;
-      const r = radius * (1 + .13*Math.sin(a*3+seed) + .08*Math.cos(a*5-seed));
-      return `${(cx+Math.cos(a)*r*1.35).toFixed(1)},${(cy+Math.sin(a)*r*.8).toFixed(1)}`;
-    });
-    return <polyline key={seed+":"+ring} points={points.join(" ")}/>;
-  })
-);
+function entryText(entry: Entry) {
+  const p = entry.project;
+  return p ? [
+    { label:"Overview", text:p.description },
+    { label:"Challenge", text:p.challenge },
+    { label:"Approach", text:p.solution },
+    ...(p.takeaway ? [{ label:"Reflection", text:p.takeaway }] : []),
+  ] : [{ label:"", text:entry.summary }];
+}
 
-const MapWorld = memo(function MapWorld({ onSelect, onFocusSheet }: { onSelect: (id: string) => void; onFocusSheet: (id: string) => void }) {
-  return <>
-    <svg className="map-terrain" viewBox="0 0 3300 2300" aria-hidden="true">{terrain}</svg>
-    <svg className="map-compass" viewBox="0 0 120 140" aria-hidden="true">
-      <text x="60" y="18" textAnchor="middle">N</text><circle cx="60" cy="75" r="42"/>
-      <path d="M60 29l10 46-10 42-10-42zM14 75h92M60 24v103"/>
-      <path d="M60 29v46H50z" fill="currentColor"/>
-    </svg>
-    <div className="map-coordinate map-coordinate-a">00 / NORTHWEST</div>
-    <div className="map-coordinate map-coordinate-b">3300 / EAST</div>
-    <div className="map-coordinate map-coordinate-c">2300 / SOUTH</div>
-    <svg className="map-connections" viewBox="0 0 3300 2300" aria-hidden="true">
-      {connections.map(([a,b]) => {
-        const [ax,ay] = positions[a], [bx,by] = positions[b];
-        const x1 = ax + 195, y1 = ay + 180, x2 = bx + 195, y2 = by + 180;
-        const mid = (x1+x2)/2;
-        return <g key={a+b}><path d={`M${x1} ${y1} C${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`}/><circle cx={x2} cy={y2} r="5"/></g>;
-      })}
-    </svg>
-    {items.map(item => {
-      const [x,y] = positions[item.id];
-      return <article className="map-sheet" key={item.id} style={{ left:x, top:y }} onFocus={e => { if (e.target.matches(":focus-visible")) onFocusSheet(item.id); }}>
-        <div className="map-sheet-meta"><span>{item.category}</span><span>FIG. {item.index}</span></div>
-        <h2>{item.title}</h2>
-        {item.id === "story" && <img className="map-portrait" src="/aboutPhoto.jpeg" alt="" draggable={false}/>}
-        {item.project && <div className="map-sketch" aria-hidden="true"><BlueprintSketch slug={item.id}/></div>}
-        <p>{item.summary}</p>
-        <button type="button" onClick={() => onSelect(item.id)} className="map-peel">Open sheet <span aria-hidden="true">↗</span></button>
+const SheetArtwork = memo(function SheetArtwork({ mobile, interactive, onRead, fonts }: { mobile:boolean; interactive:boolean; onRead:(id:string)=>void; fonts:number[] }) {
+  const columns = mobile ? 3 : 5;
+  const width = mobile ? 900 : 1600, height = mobile ? 1400 : 1000;
+  const margin = mobile ? 24 : 32, gap = mobile ? 12 : 14, top = mobile ? 88 : 90, bottom = 30;
+  const rows = Math.ceil(entries.length / columns);
+  const cellWidth = (width - margin*2 - gap*(columns-1))/columns;
+  const cellHeight = (height-top-bottom-gap*(rows-1))/rows;
+  return <div className="draft-art" style={{width,height}} aria-hidden={!interactive || undefined}>
+    <div className="draft-heading">
+      <div><span>AG / Personal archive</span><strong>Aadi Gorasia</strong></div>
+      <div className="draft-heading-right"><span>Portfolio drawing</span><span>Pune, India · Sheet 01</span></div>
+    </div>
+    {entries.map((entry,i) => {
+      const x = margin + (i%columns)*(cellWidth+gap);
+      const y = top + Math.floor(i/columns)*(cellHeight+gap);
+      return <article className="draft-cell" key={entry.id} style={{left:x,top:y,width:cellWidth,height:cellHeight}}>
+        <div className="draft-cell-meta"><span>{entry.category}</span><span>{String(i+1).padStart(2,"0")}</span></div>
+        <div className="draft-cell-title">
+          <h2>{entry.title}</h2>
+          {entry.project && <div className="draft-mini" aria-hidden="true"><BlueprintSketch slug={entry.id}/></div>}
+        </div>
+        <div className="draft-cell-body">
+          <div className="draft-text" style={{fontSize:fonts[i] || 10}}>
+            {entryText(entry).map(part => <p key={part.label}>{part.label && <b>{part.label} / </b>}{part.text}</p>)}
+          </div>
+        </div>
+        {interactive && <button className="draft-cell-hit" type="button" aria-label={"Read " + entry.title} onClick={() => onRead(entry.id)}/>}
       </article>;
     })}
-  </>;
+    <div className="draft-footer"><span>AG · Portfolio archive</span><span>Drawing 01 / 01</span></div>
+  </div>;
 });
 
-type Camera = { x: number; y: number; scale: number };
-type Point = { x: number; y: number };
-const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
-
 export default function BlueprintHome() {
-  const viewport = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const cameraRef = useRef<Camera>({ x:0, y:0, scale:1 });
-  const flight = useRef(0);
-  const sizeRef = useRef({ width:0, height:0 });
-  const pointers = useRef(new Map<number, Point>());
-  const [camera, setCamera] = useState<Camera>(cameraRef.current);
-  const [size, setSize] = useState(sizeRef.current);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [indexOpen, setIndexOpen] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const [visited, setVisited] = useState<string[]>([]);
-  const active = items.find(item => item.id === selected);
-  const reduce = useReducedMotion();
+  const art = useRef<HTMLDivElement>(null);
+  const [size,setSize] = useState({width:0,height:0});
+  const [phase,setPhase] = useState<"cover"|"peeling"|"open">("cover");
+  const [peel,setPeel] = useState(0);
+  const peelStart = useRef<Point|null>(null);
+  const [lens,setLens] = useState<Point|null>(null);
+  const [zoom,setZoom] = useState(() => window.innerWidth < 700 ? 4.5 : 3);
+  const [fonts,setFonts] = useState<number[]>([]);
+  const [selected,setSelected] = useState<string|null>(null);
+  const [touchMode,setTouchMode] = useState(false);
+  const touches = useRef(new Map<number,Point>());
+  const touchStart = useRef<Point|null>(null);
+  const moved = useRef(false);
+  const lastTouch = useRef(0);
+  const active = entries.find(e => e.id === selected);
+  const mobile = size.width < 700;
+  const design = mobile ? {width:900,height:1400} : {width:1600,height:1000};
+  const fit = Math.min((size.width-24)/design.width,(size.height-24)/design.height);
+  const scale = Math.max(.01,fit);
+  const sheet = { left:(size.width-design.width*scale)/2, top:(size.height-design.height*scale)/2,
+    width:design.width*scale, height:design.height*scale };
+  const radius = Math.min(mobile ? 102 : 145, (size.width-12)/2, (size.height-12)/2);
+  const magnification = zoom;
 
-  const update = useCallback((next: Camera) => {
-    const { width, height } = sizeRef.current;
-    const scale = clamp(next.scale, .07, 1.6);
-    // Keep some of the map visible even when panning beyond its edges.
-    const x = clamp(next.x, Math.min(0, width - WORLD.width * scale) - width * .35, width * .35);
-    const y = clamp(next.y, Math.min(0, height - WORLD.height * scale) - height * .35, height * .35);
-    const value = { x, y, scale };
-    cameraRef.current = value;
-    setCamera(value);
-  }, []);
-  const stopFlight = useCallback(() => { cancelAnimationFrame(flight.current); flight.current = 0; }, []);
-  const focusAt = useCallback((x: number, y: number, scale = .9, animate = false) => {
-    stopFlight();
-    const { width, height } = sizeRef.current;
-    const target = { x: width/2 - x*scale, y: height/2 - y*scale, scale };
-    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { update(target); return; }
-    const start = cameraRef.current, began = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now-began)/480), ease = 1-Math.pow(1-t,3);
-      update({ x:start.x+(target.x-start.x)*ease, y:start.y+(target.y-start.y)*ease, scale:start.scale+(target.scale-start.scale)*ease });
-      if (t < 1) flight.current = requestAnimationFrame(tick);
-      else flight.current = 0;
-    };
-    flight.current = requestAnimationFrame(tick);
-  }, [update, stopFlight]);
-  const zoomAt = useCallback((factor: number, point?: Point) => {
-    stopFlight();
-    const c = cameraRef.current;
-    const { width, height } = sizeRef.current;
-    const p = point || { x: width/2, y: height/2 };
-    const scale = clamp(c.scale * factor, .07, 1.6);
-    update({ scale, x: p.x - (p.x-c.x)*scale/c.scale, y: p.y - (p.y-c.y)*scale/c.scale });
-  }, [update, stopFlight]);
-  const overview = useCallback(() => {
-    const { width, height } = sizeRef.current;
-    focusAt(WORLD.width/2, WORLD.height/2, Math.min(width/WORLD.width, height/WORLD.height)*.94, true);
-  }, [focusAt]);
-
-  useEffect(() => {
-    const el = viewport.current;
+  useLayoutEffect(() => {
+    const el = stage.current;
     if (!el) return;
-    const resize = () => {
-      const old = sizeRef.current, next = { width:el.clientWidth, height:el.clientHeight };
-      if (!next.width || !next.height) return;
-      sizeRef.current = next; setSize(next);
-      if (!old.width) focusAt(HOME.x, HOME.y, next.width < 650 ? .8 : .82);
-      else {
-        const c = cameraRef.current;
-        update({ ...c, x:c.x + (next.width-old.width)/2, y:c.y + (next.height-old.height)/2 });
-      }
-    };
+    const resize = () => setSize({width:el.clientWidth,height:el.clientHeight});
     const observer = new ResizeObserver(resize);
     observer.observe(el); resize();
-    const wheel = (e: WheelEvent) => {
-      e.preventDefault();
-      stopFlight();
-      const rect = el.getBoundingClientRect();
-      if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY*.009), { x:e.clientX-rect.left, y:e.clientY-rect.top });
-      else {
-        const c = cameraRef.current;
-        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
-        update({ ...c, x:c.x - (e.shiftKey ? e.deltaY : e.deltaX)*unit, y:c.y - (e.shiftKey ? 0 : e.deltaY)*unit });
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    if (!art.current || !size.width) return;
+    // Fit the complete text of each entry inside its measured drawing cell.
+    const fitted: number[] = [];
+    art.current.querySelectorAll<HTMLElement>(".draft-cell-body").forEach(body => {
+      const text = body.querySelector<HTMLElement>(".draft-text");
+      if (!text) { fitted.push(10); return; }
+      let font = 10;
+      text.style.fontSize = font + "px";
+      while (text.scrollHeight > body.clientHeight - 4 && font > 5.5) {
+        font -= .25;
+        text.style.fontSize = font + "px";
       }
-    };
-    el.addEventListener("wheel", wheel, { passive:false });
-    return () => { observer.disconnect(); el.removeEventListener("wheel", wheel); stopFlight(); };
-  }, [focusAt, update, zoomAt, stopFlight]);
-
+      fitted.push(font);
+    });
+    setFonts(fitted);
+  }, [size.width, mobile]);
+  useEffect(() => {
+    if (phase !== "peeling") return;
+    const timer = window.setTimeout(() => setPhase("open"), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
   useEffect(() => {
     const el = dialog.current;
     if (selected && el && !el.open) el.showModal();
     if (!selected && el?.open) el.close();
   }, [selected]);
-  const select = useCallback((id: string) => {
-    setSelected(id);
-    if (projects.some(p => p.slug === id)) setVisited(v => v.includes(id) ? v : [...v,id]);
-  }, []);
-  const focusSheet = useCallback((id: string) => {
-    const [x,y] = positions[id], c = cameraRef.current, s = sizeRef.current;
-    const left = c.x+x*c.scale, top = c.y+y*c.scale;
-    if (left < 0 || top < 0 || left+390*c.scale > s.width || top+360*c.scale > s.height) focusAt(x+195,y+180,Math.max(c.scale,.8));
-  }, [focusAt]);
-  const jump = (id: string) => {
-    const [x,y] = positions[id];
-    focusAt(x+195, y+180, .9, true);
-    setIndexOpen(false);
-    viewport.current?.focus({ preventScroll:true });
-  };
-  const point = (e: ReactPointerEvent<HTMLDivElement>): Point => {
+
+  const read = useCallback((id:string) => { setLens(null); setSelected(id); }, []);
+  const local = (e:ReactPointerEvent<HTMLDivElement>):Point => {
     const r = e.currentTarget.getBoundingClientRect();
-    return { x:e.clientX-r.left, y:e.clientY-r.top };
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
   };
-  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || (e.target as Element).closest("button,a")) return;
-    stopFlight();
-    pointers.current.set(e.pointerId, point(e));
+  const inside = (p:Point) => p.x >= sheet.left && p.x <= sheet.left+sheet.width && p.y >= sheet.top && p.y <= sheet.top+sheet.height;
+  const hit = (p:Point) => {
+    if (!inside(p)) return undefined;
+    const el = art.current?.getBoundingClientRect();
+    if (!el) return undefined;
+    const x = (p.x-sheet.left)/scale, y = (p.y-sheet.top)/scale;
+    const columns = mobile ? 3 : 5, margin = mobile ? 24 : 32, gap = mobile ? 12 : 14, top = mobile ? 88 : 90;
+    const cw = (design.width-2*margin-gap*(columns-1))/columns;
+    const rows = Math.ceil(entries.length/columns), ch = (design.height-top-30-gap*(rows-1))/rows;
+    const col = Math.floor((x-margin)/(cw+gap)), row = Math.floor((y-top)/(ch+gap));
+    if (col < 0 || col >= columns || row < 0 || row >= rows) return undefined;
+    return entries[row*columns+col]?.id;
+  };
+  const finishPeel = () => { setPeel(1); setPhase("peeling"); };
+  const down = (e:ReactPointerEvent<HTMLDivElement>) => {
+    if (phase !== "open" || e.pointerType === "mouse") return;
+    const p = local(e);
+    lastTouch.current = performance.now();
+    setTouchMode(true);
+    touches.current.set(e.pointerId,p);
+    if (touches.current.size === 1) { touchStart.current = p; moved.current = false; }
+    else moved.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
-    setDragging(true);
+    if (inside(p)) setLens(p);
   };
-  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const prev = pointers.current.get(e.pointerId);
+  const move = (e:ReactPointerEvent<HTMLDivElement>) => {
+    if (phase !== "open") return;
+    const p = local(e);
+    if (e.pointerType === "mouse") { setTouchMode(false); setLens(inside(p) ? p : null); return; }
+    const prev = touches.current.get(e.pointerId);
     if (!prev) return;
-    const next = point(e), c = cameraRef.current;
-    if (pointers.current.size === 2) {
-      const other = [...pointers.current.entries()].find(([id]) => id !== e.pointerId)?.[1];
+    if (touchStart.current && Math.hypot(p.x-touchStart.current.x,p.y-touchStart.current.y)>8) moved.current = true;
+    if (touches.current.size === 2) {
+      const other = [...touches.current.entries()].find(([id]) => id !== e.pointerId)?.[1];
       if (other) {
-        const before = Math.hypot(prev.x-other.x, prev.y-other.y);
-        const after = Math.hypot(next.x-other.x, next.y-other.y);
-        const oldMid = { x:(prev.x+other.x)/2, y:(prev.y+other.y)/2 };
-        const newMid = { x:(next.x+other.x)/2, y:(next.y+other.y)/2 };
-        const scale = clamp(c.scale * (before > 1 ? after/before : 1), .07, 1.6);
-        update({ scale, x:newMid.x-(oldMid.x-c.x)*scale/c.scale, y:newMid.y-(oldMid.y-c.y)*scale/c.scale });
+        const before = Math.hypot(prev.x-other.x,prev.y-other.y), after = Math.hypot(p.x-other.x,p.y-other.y);
+        if (before > 4) setZoom(z => clamp(z*after/before,2,8));
+        const mid = {x:(p.x+other.x)/2,y:(p.y+other.y)/2};
+        if (inside(mid)) setLens(mid);
       }
-    } else update({ ...c, x:c.x+next.x-prev.x, y:c.y+next.y-prev.y });
-    pointers.current.set(e.pointerId, next);
+    } else if (inside(p)) setLens(p);
+    touches.current.set(e.pointerId,p);
   };
-  const end = (e: ReactPointerEvent<HTMLDivElement>) => {
-    pointers.current.delete(e.pointerId);
-    if (!pointers.current.size) setDragging(false);
+  const up = (e:ReactPointerEvent<HTMLDivElement>) => {
+    if (!touches.current.has(e.pointerId)) return;
+    lastTouch.current = performance.now();
+    if (e.type === "pointerup" && !moved.current && touchStart.current && inside(touchStart.current)) {
+      const id = hit(touchStart.current);
+      if (id) setLens(touchStart.current);
+    }
+    touches.current.delete(e.pointerId);
+    if (!touches.current.size) touchStart.current = null;
   };
-  const worldStyle = useMemo(() => ({ width:WORLD.width, height:WORLD.height,
-    transform:`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})` }), [camera]);
-  return <main className="map-app" id="content">
-    <div ref={viewport} className={`map-viewport${dragging ? " is-dragging" : ""}`} tabIndex={0}
-      aria-label="Blueprint map. Drag to pan, use arrow keys to move, plus and minus to zoom."
-      onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
-      onKeyDown={e => {
-        if (e.target !== e.currentTarget) return;
-        const c = cameraRef.current;
-        const offsets: Record<string, Point> = { ArrowLeft:{x:80,y:0}, ArrowRight:{x:-80,y:0}, ArrowUp:{x:0,y:80}, ArrowDown:{x:0,y:-80} };
-        if (offsets[e.key]) { e.preventDefault(); stopFlight(); update({ ...c, x:c.x+offsets[e.key].x, y:c.y+offsets[e.key].y }); }
-        else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(1.25); }
-        else if (e.key === "-") { e.preventDefault(); zoomAt(.8); }
-        else if (e.key === "Home") { e.preventDefault(); focusAt(HOME.x,HOME.y); }
-      }}>
-      <div className="map-world" style={worldStyle}><MapWorld onSelect={select} onFocusSheet={focusSheet}/></div>
+  const lensCenter = lens ? {x:clamp(lens.x,radius+2,size.width-radius-2),y:clamp(lens.y,radius+2,size.height-radius-2)} : null;
+  const lensEntry = lens ? hit(lens) : undefined;
+  const artStyle = useMemo(() => ({ width:design.width,height:design.height }), [design.width,design.height]);
+
+  return <main className="draft-experience" id="content">
+    <div className="draft-toolbar">
+      <span className="draft-toolbar-title">Engineering archive <i> / 01</i></span>
+      {phase === "open" ? <div className="draft-tools">
+        <button type="button" onClick={() => setZoom(z => clamp(z-.5,2,8))} aria-label="Decrease magnification">−</button>
+        <span>{magnification.toFixed(1)}×</span>
+        <button type="button" onClick={() => setZoom(z => clamp(z+.5,2,8))} aria-label="Increase magnification">+</button>
+        {lensEntry && touchMode && <button type="button" onClick={() => read(lensEntry)}>Read region ↗</button>}
+        <button type="button" onClick={() => setLens(null)}>Overview</button>
+      </div> : <button type="button" onClick={finishPeel} disabled={phase === "peeling"}>Peel name ↗</button>}
     </div>
-    <div className="map-topbar">
-      <div className="map-title"><strong>Portfolio atlas</strong><span>Drag to explore · Scroll to pan</span></div>
-      <button type="button" onClick={() => setIndexOpen(!indexOpen)} aria-expanded={indexOpen}>Index {indexOpen ? "−" : "+"}</button>
-      {indexOpen && <nav className="map-index" aria-label="Map sheet index">
-        {items.map(item => <button type="button" key={item.id} onClick={() => jump(item.id)}><span>{item.index} · {item.title}</span><span>↗</span></button>)}
-      </nav>}
+    <div className="draft-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up}
+      onClickCapture={e => { if (e.detail && performance.now()-lastTouch.current < 700) { e.preventDefault(); e.stopPropagation(); } }}
+      onPointerCancel={up} onPointerLeave={e => { if (e.pointerType === "mouse") setLens(null); }}>
+      {size.width > 0 && <div className="draft-sheet-frame" style={{left:sheet.left,top:sheet.top,width:sheet.width,height:sheet.height}}>
+        <div className="draft-base" ref={art} style={{...artStyle,transform:"scale(" + scale + ")"}} inert={phase !== "open"}>
+          <SheetArtwork mobile={mobile} interactive onRead={read} fonts={fonts}/>
+        </div>
+        {phase !== "open" && <div className={"draft-cover" + (phase === "peeling" ? " is-peeling" : "")}
+          style={{...artStyle,transform:"scale(" + scale + ") perspective(1800px) rotateY(" + (phase === "peeling" ? -88 : -peel*70) + "deg) translateX(" + (phase === "peeling" ? -100 : -peel*35) + "%)"}}
+          onPointerDown={e => {
+            if (phase !== "cover") return;
+            peelStart.current = {x:e.clientX,y:e.clientY}; e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={e => {
+            if (!peelStart.current) return;
+            setPeel(clamp((peelStart.current.x-e.clientX+(e.clientY-peelStart.current.y)*.25)/Math.max(sheet.width*.7,1),0,.95));
+          }}
+          onPointerUp={() => { if (peel > .2) finishPeel(); else setPeel(0); peelStart.current=null; }}
+          onPointerCancel={() => { peelStart.current=null; setPeel(0); }}>
+          <div className="cover-mark"><span>AG / Engineering archive</span><span>Drawing 01</span></div>
+          <DraftName/>
+          <div className="cover-dimension" aria-hidden="true"><span>AG / 01</span></div>
+          <div className="cover-caption">Drag the corner to peel</div>
+          <div className="cover-fold" aria-hidden="true"/>
+        </div>}
+      </div>}
+      {phase === "open" && lens && lensCenter && <div className="draft-lens" aria-hidden="true"
+        style={{left:lensCenter.x-radius,top:lensCenter.y-radius,width:radius*2,height:radius*2}}>
+        <div className="lens-art" style={{width:design.width,height:design.height,
+          transform:"translate(" + (radius-(lens.x-sheet.left)*magnification) + "px," + (radius-(lens.y-sheet.top)*magnification) + "px) scale(" + (scale*magnification) + ")"}}>
+          <SheetArtwork mobile={mobile} interactive={false} onRead={read} fonts={fonts}/>
+        </div>
+      </div>}
+      {phase === "open" && !lens && <div className="draft-hint">{touchMode || mobile ? "Tap or drag to magnify · Pinch to adjust" : "Hover to magnify · Click to read"}</div>}
     </div>
-    <div className="map-controls" aria-label="Map controls">
-      <button type="button" onClick={() => zoomAt(.8)} aria-label="Zoom out">−</button>
-      <span>{Math.round(camera.scale*100)}%</span>
-      <button type="button" onClick={() => zoomAt(1.25)} aria-label="Zoom in">+</button>
-      <button type="button" onClick={overview}>Fit map</button>
-      <button type="button" onClick={() => focusAt(HOME.x,HOME.y,.9,true)}>Home</button>
-    </div>
-    <button type="button" className="map-minimap" aria-label="Jump to a location on the map" onClick={e => {
-      if (!e.detail) { overview(); return; }
-      const svg = e.currentTarget.querySelector("svg");
-      if (!svg) return;
-      const r = svg.getBoundingClientRect();
-      focusAt((e.clientX-r.left)/r.width*WORLD.width, (e.clientY-r.top)/r.height*WORLD.height, Math.max(cameraRef.current.scale,.8), true);
-    }}>
-      <svg viewBox={`0 0 ${WORLD.width} ${WORLD.height}`} aria-hidden="true">
-        {items.map(item => <rect key={item.id} x={positions[item.id][0]} y={positions[item.id][1]} width="390" height="360" fill="#9ac8e8"/>)}
-        <rect x={-camera.x/camera.scale} y={-camera.y/camera.scale} width={size.width/camera.scale} height={size.height/camera.scale} fill="#b9e4ff22" stroke="#fff" strokeWidth="18"/>
-      </svg>
-      <span>Jump on map</span>
-    </button>
-    <div className="map-count">{visited.length}/{projects.length} projects opened</div>
-    <dialog ref={dialog} className="map-dialog" aria-labelledby="map-dialog-title" onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-      {active && <div className={`map-dialog-sheet${reduce ? " no-peel" : ""}`}>
-        <div className="map-sheet-meta"><span>{active.category}</span><span>FIG. {active.index}</span></div>
-        <h2 id="map-dialog-title">{active.title}</h2><p>{active.summary}</p>
-        {active.project ? <>
-          <p className="map-status">{active.project.status} · {active.project.tech?.join(" / ")}</p>
-          <h3>The challenge</h3><p>{active.project.challenge}</p>
-          <h3>The approach</h3><p>{active.project.solution}</p>
-          {active.project.takeaway && <><h3>What I learned</h3><p>{active.project.takeaway}</p></>}
-          <Link to={`/projects/${active.id}`} onClick={() => dialog.current?.close()}>Open case study ↗</Link>
-        </> : active.detail}
-        <button type="button" className="map-close" onClick={() => dialog.current?.close()}>Fold back ×</button>
+    <dialog ref={dialog} className="draft-dialog" aria-labelledby="draft-dialog-title"
+      onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+      {active && <div>
+        <span className="draft-dialog-label">{active.category}</span>
+        <h2 id="draft-dialog-title">{active.title}</h2>
+        {entryText(active).map(part => <section key={part.label}>{part.label && <h3>{part.label}</h3>}<p>{part.text}</p></section>)}
+        {active.id === "writing" && <p><Link to="/blog/gestureControlCar" onClick={() => dialog.current?.close()}>A Soldering Attempt ↗</Link> · <a href="https://palerecrite.vercel.app/">Pale Recrite ↗</a></p>}
+        {active.project && <Link to={"/projects/" + active.id} onClick={() => dialog.current?.close()}>Open case study ↗</Link>}
+        <button type="button" onClick={() => dialog.current?.close()}>Return to sheet</button>
       </div>}
     </dialog>
   </main>;
 }
+
