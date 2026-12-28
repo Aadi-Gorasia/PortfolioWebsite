@@ -213,7 +213,7 @@ function HomePage() {
           <h2>Build notes and poetry</h2>
           <div className="studio-editorial-links">
             <Link className="studio-link" to="/blog/gestureControlCar">A Soldering Attempt ↗</Link>
-            <a className="studio-link" href="https://palerecrite.vercel.app/">Pale Recrite ↗</a>
+            <a className="studio-link" href="https://palerecrite.vercel.app/">Paler Ecrite ↗</a>
           </div>
         </div>
       </section>
