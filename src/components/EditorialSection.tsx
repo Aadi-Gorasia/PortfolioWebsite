@@ -19,7 +19,7 @@ export default function EditorialSection() {
         </div>
         <div className="max-w-xl">
           <p className="text-base leading-7 text-white/60 md:text-lg">
-            I wrote “A Soldering Attempt” after four of us spent an afternoon trying to attach three wires to an Arduino Nano. I publish my poems separately on Pale Recrite, including “Felicity,” a fable about the pursuit of happiness.
+            I wrote “A Soldering Attempt” after four of us spent an afternoon trying to attach three wires to an Arduino Nano. I publish my poems separately on Paler Ecrite, including “Felicity,” a fable about the pursuit of happiness.
           </p>
           <motion.div whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className="mt-7 inline-flex">
           <Link to="/blog/gestureControlCar" className="inline-flex min-h-12 items-center gap-3 border-b border-[#D6B97A]/50 pb-2 font-mono text-xs uppercase tracking-widest text-[#D6B97A] transition-colors hover:text-white">
@@ -27,7 +27,7 @@ export default function EditorialSection() {
           </Link>
           </motion.div>
           <a href="https://palerecrite.vercel.app/" className="mt-4 flex min-h-12 w-fit items-center gap-3 border-b border-[#D6B97A]/50 font-mono text-xs uppercase tracking-widest text-[#D6B97A] transition-colors hover:text-white">
-            Visit Pale Recrite <span aria-hidden="true">↗</span>
+            Visit Paler Ecrite <span aria-hidden="true">↗</span>
           </a>
         </div>
       </motion.div>

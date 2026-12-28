@@ -19,7 +19,7 @@ export default function BlogListing() {
       <header className="writing-masthead">
         <h1>Writing<span aria-hidden="true">.</span></h1>
         <div><p className="writing-deck">Notes from building things, and poems from elsewhere.</p>
-          <a className="studio-link" href="https://palerecrite.vercel.app/">Poetry at Pale Recrite ↗</a></div>
+          <a className="studio-link" href="https://palerecrite.vercel.app/">Poetry at Paler Ecrite ↗</a></div>
       </header>
       {posts.length > 1 && (
         <div className="writing-filters">

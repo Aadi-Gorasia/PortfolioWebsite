@@ -64,11 +64,11 @@ export default function Now() {
         <section className="mt-3 grid items-center gap-4 border border-[#453925] bg-[#201a13] p-5 sm:p-6 md:grid-cols-[1fr_auto]">
           <div>
             <p className="mb-2 font-mono text-xs uppercase tracking-wide text-[#dfbd79]">Writing</p>
-            <h2 className="text-2xl font-semibold tracking-tight">Poetry at Pale Recrite</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Poetry at Paler Ecrite</h2>
             <p className="mt-2 max-w-2xl text-base leading-7 text-[#d5cdbf]">I publish my poems here. In “Felicity,” I use a fable about a man chasing happiness, with a jagged rhythm and a narrator who keeps his distance.</p>
           </div>
           <a href="https://palerecrite.vercel.app/" className="inline-flex min-h-11 w-fit items-center gap-2 border-b border-[#dfbd79]/60 text-sm text-[#dfbd79] hover:text-white">
-            Visit Pale Recrite <span aria-hidden="true">↗</span>
+            Visit Paler Ecrite <span aria-hidden="true">↗</span>
           </a>
         </section>
         <section aria-labelledby="my-people" className="mt-10 border-t border-white/15 pt-7">
