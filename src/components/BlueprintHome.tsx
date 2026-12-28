@@ -39,7 +39,7 @@ const entries: Entry[] = [
   { id:"story", title:"Aadi Gorasia", category:"Personal / Story", summary:"I’m Aadi Gorasia, a student in Pune, India. My interests sit between computer science, mechanical engineering, mathematics and literature. I like projects that begin with a practical question and give me a reason to learn something I could not do before. I started programming during lockdown. Making a computer do something unexpected became a habit of taking ideas apart and building them back into tools. At school, Ultimate Tic-Tac-Toe led me into networking and search through SOX. My study routine led to JEEPrepAgent and later JEE Study Hub. In AERODECK, I explored mechanical constraints through a Fusion assembly. I also write poetry, paying attention to the small details through which people experience a moment." },
   ...projects.map(p => ({ id:p.slug, title:p.title, category:p.category, summary:p.description, project:p })),
   { id:"friend", title:"A friend’s perspective", category:"Personal / Note", summary:"Aadi is incredibly calm and patient. He’s a phenomenal listener and gives amazing advice. He’s one of the smartest people I’ve ever met, and he can make even the most boring thing interesting. He’s fun, kind, and respectful, and his sarcastic comments make every conversation funny. He’s the kind of person you can talk to about anything, from the silliest things to really deep topics. — A friend" },
-  { id:"writing", title:"Build notes and poetry", category:"Writing / Notes", summary:"I keep notes on experiments and write poetry alongside my engineering work. A Soldering Attempt documents a hardware experiment with friends. Pale Recrite is a home for poetry." },
+  { id:"writing", title:"Build notes and poetry", category:"Writing / Notes", summary:"I keep notes on experiments and write poetry alongside my engineering work. A Soldering Attempt documents a hardware experiment with friends. Paler Ecrite is a home for poetry." },
 ];
 const glyphs: Record<string,string> = {
   A:"M3 87 L30 3 L57 87 M13 59 H47",
@@ -286,7 +286,7 @@ export default function BlueprintHome() {
         <span className="draft-dialog-label">{active.category}</span>
         <h2 id="draft-dialog-title">{active.title}</h2>
         {entryText(active).map(part => <section key={part.label}>{part.label && <h3>{part.label}</h3>}<p>{part.text}</p></section>)}
-        {active.id === "writing" && <p><Link to="/blog/gestureControlCar" onClick={() => dialog.current?.close()}>A Soldering Attempt ↗</Link> · <a href="https://palerecrite.vercel.app/">Pale Recrite ↗</a></p>}
+        {active.id === "writing" && <p><Link to="/blog/gestureControlCar" onClick={() => dialog.current?.close()}>A Soldering Attempt ↗</Link> · <a href="https://palerecrite.vercel.app/">Paler Ecrite ↗</a></p>}
         {active.project && <Link to={"/projects/" + active.id} onClick={() => dialog.current?.close()}>Open case study ↗</Link>}
         <button type="button" onClick={() => dialog.current?.close()}>Return to sheet</button>
       </div>}
